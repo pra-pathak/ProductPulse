@@ -19,3 +19,13 @@ test:
 smoke:
 	npm --prefix apps/web run build
 	uv run --locked --env-file .env python infra/dev.py --smoke
+
+.PHONY: model-cache train-baseline evaluate evaluate-test
+model-cache:
+	uv run --locked --env-file .env python ml/scripts/cache_encoder.py
+train-baseline:
+	uv run --locked python ml/scripts/train.py
+evaluate:
+	uv run --locked python -m ml.scripts.evaluate --split dev
+evaluate-test:
+	uv run --locked python -m ml.scripts.evaluate --split test

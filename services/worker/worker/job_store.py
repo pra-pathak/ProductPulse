@@ -67,9 +67,10 @@ def store(db, wid, dataset, row):
             (wid, record["id"], record["revision"], Jsonb(body)),
         )
     db.execute(
-        """insert into feedback_dataset(workspace_id,dataset_id,feedback_id,row_number)
-        values(%s,%s,%s,%s) on conflict do nothing""",
-        (wid, dataset, record["id"], row["row"]),
+        """insert into feedback_dataset(workspace_id,dataset_id,feedback_id,row_number,revision_id)
+            select %s,%s,%s,%s,id from feedback_revisions where workspace_id=%s and feedback_id=%s and revision=%s
+            on conflict(dataset_id,feedback_id) do update set revision_id=excluded.revision_id""",
+        (wid, dataset, record["id"], row["row"], wid, record["id"], record["revision"]),
     )
     return outcome
 
@@ -121,6 +122,11 @@ def batch(lease, size=200):
             lease_until=clock_timestamp()+interval '60 seconds' where workspace_id=%s and id=%s""",
             (state, wid, jid),
         )
+        if result["done"]:
+            db.execute(
+                "insert into model_runs(workspace_id,dataset_id) values(%s,%s)",
+                (wid, job["dataset_id"]),
+            )
         return not result["done"]
 
 
@@ -140,11 +146,15 @@ def fail(lease, permanent=False):
 
 
 def consume():
+    from worker.analysis import run_next
+
     while True:
         try:
+            analyzed = run_next()
             lease = claim()
             if not lease:
-                time.sleep(1)
+                if not analyzed:
+                    time.sleep(1)
                 continue
             try:
                 while batch(lease):

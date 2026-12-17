@@ -1,4 +1,4 @@
-name: ProductPulse M1
+name: ProductPulse M2
 on: [push, pull_request]
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
         with:
           version: "0.12.18"
       - run: cp .env.example .env
-      - run: make setup migrate test seed-demo
+      - run: make setup migrate test seed-demo evaluate
       - run: git diff --exit-code -- data
       - run: cd apps/web && npx playwright install --with-deps chromium
       - run: make smoke

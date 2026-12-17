@@ -1,0 +1,51 @@
+id,split,language,sentiment,intents,topics,text
+s01,train,en,negative,problem,refund,Still waiting for my refund after a week
+s02,train,hinglish,negative,problem question,delivery,Delivery late hai kab aaoge?
+s03,train,en,mixed,praise problem,delivery support,Fast delivery but support ignored me
+s04,train,en,positive,praise,freshness,I love the quality of these fresh vegetables
+s05,train,en,neutral,feature_request,stock,Please send a notification for items back in stock
+s06,train,en,neutral,question,address,How do I edit the saved address?
+s07,train,en,negative,problem,checkout offers,Checkout crashed while applying a discount code
+s08,train,en,positive,praise,support,Great customer service and a helpful agent
+s09,train,hi,negative,problem,refund,मेरे पैसे वापस नहीं आए
+s10,train,en,neutral,feature_request,delivery,Please add a delivery time selector
+s11,train,en,unknown,other,,Hmm
+s12,train,hi,neutral,question,stock,दूध फिर कब मिलेगा?
+s13,train,hinglish,positive,praise,delivery,Delivery bahut jaldi hui thanks
+s14,train,en,mixed,praise problem,freshness delivery,Excellent fruit but the courier was late
+s15,train,en,neutral,question,refund,When will I receive my money back?
+s16,train,en,negative,problem,stock,Everything is out of stock again
+s17,train,hi,neutral,feature_request,address,कृपया दूसरा पता जोड़ने का विकल्प दें
+s18,train,en,negative,problem,checkout,Payment failed at checkout twice
+s19,train,en,positive,praise,offers,Great coupon savings today
+s20,train,en,unknown,other,,...
+s21,train,hinglish,negative,problem,offers,Coupon kaam nahi kar raha
+s22,train,en,neutral,feature_request,support,Add a chat button for customer service
+s23,train,en,negative,problem,freshness,The fruit was rotten
+s24,train,en,mixed,praise problem,checkout refund,Easy checkout but the refund is missing
+s25,train,hi,positive,praise,freshness,सब्जियां बहुत ताज़ी हैं
+s26,train,en,neutral,question,offers,Where can I see available coupons?
+s27,train,en,negative,problem question,support,Why is support not responding?
+s28,train,hinglish,neutral,feature_request,stock,Stock alert ka option do
+s29,train,en,unknown,other,,Blue triangle
+s30,train,en,mixed,praise problem,support refund,Helpful agent but no refund yet
+s31,dev,en,negative,problem,delivery,My delivery missed the promised slot
+s32,dev,hi,positive,praise,support,मदद बहुत अच्छी थी
+s33,dev,en,neutral,question,checkout,Which payment methods work here?
+s34,dev,en,unknown,other,,Whatever
+s35,dev,hinglish,negative,problem,stock,Sab out of stock hai
+s36,dev,en,mixed,problem praise,offers checkout,Good discount but checkout is broken
+s37,dev,en,neutral,feature_request,address,Let me name my home address
+s38,dev,en,negative,problem,refund,No money back since Friday
+s39,dev,hinglish,neutral,question,delivery,Courier kitni der mein aayega?
+s40,dev,en,positive,praise,freshness,These apples are wonderfully fresh
+s41,test,en,negative,problem,checkout,Checkout keeps freezing
+s42,test,hinglish,negative,problem question,refund,Refund pending hai aur kitna wait karu?
+s43,test,en,neutral,feature_request,stock,Could you add stock alerts for bread
+s44,test,hi,neutral,question,address,पता कैसे बदलें?
+s45,test,en,positive,praise,support,Support was brilliant this morning
+s46,test,en,mixed,praise problem,delivery freshness,Delivery was quick but the bananas were rotten
+s47,test,hi,negative,problem,delivery,डिलीवरी में दो घंटे की देरी हुई
+s48,test,hinglish,positive,praise,offers,Coupon se achhi savings hui
+s49,test,en,unknown,other,,Purple clouds
+s50,test,en,neutral,question,refund,Is my refund approved?

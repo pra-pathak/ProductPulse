@@ -251,6 +251,11 @@ def status(wid: UUID, jid: UUID, db: Tenant):
     ).fetchone()
     if not job:
         raise HTTPException(404, "Job unavailable")
+    job["analysis"] = db.execute(
+        """select id,state,processed,unknown_count,error_code,config->>'encoder' as encoder
+        from model_runs where workspace_id=%s and dataset_id=%s order by created_at desc,id limit 1""",
+        (wid, job["dataset_id"]),
+    ).fetchone()
     return job
 
 
@@ -295,3 +300,17 @@ def demo():
             }
             for index, r in zip(range(8), reader, strict=False)
         ]
+
+
+@router.post(base + "/jobs/{jid}/analysis/retry", status_code=202)
+def retry_analysis(wid: UUID, jid: UUID, db: Tenant):
+    db.execute(
+        "select id from jobs where workspace_id=%s and id=%s for update", (wid, jid)
+    )
+    job = status(wid, jid, db)
+    if not job["analysis"] or job["analysis"]["state"] != "failed":
+        raise HTTPException(409, "Only failed analysis can be retried")
+    return db.execute(
+        "insert into model_runs(workspace_id,dataset_id) values(%s,%s) returning id,state",
+        (wid, job["dataset_id"]),
+    ).fetchone()

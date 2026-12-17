@@ -2,6 +2,7 @@
 name = "productpulse-ml"
 version = "0.0.1"
 requires-python = ">=3.12"
+dependencies = ["scikit-learn>=1.10,<2","numpy>=2,<3","threadpoolctl>=3.5","onnxruntime>=1.21","tokenizers==0.22.2"]
 
 [build-system]
 requires = ["uv_build==0.12.18"]

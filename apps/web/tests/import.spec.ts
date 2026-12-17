@@ -27,4 +27,8 @@ test("read-only fixture and confirmed local import", async ({ page }) => {
 		timeout: 60000,
 	});
 	await expect(page.getByText(/1120 inserted.*11 duplicates/)).toBeVisible();
+	await expect(page.getByText("Analysis ready")).toBeVisible({
+		timeout: 60000,
+	});
+	await expect(page.getByText(/1120 processed/)).toBeVisible();
 });

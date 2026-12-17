@@ -7,6 +7,7 @@ import pytest
 from app.main import app
 from app.security import identity
 from fastapi.testclient import TestClient
+from worker.analysis import run_next
 from worker.job_store import batch, claim, fail
 
 FIXTURE = Path(__file__).resolve().parents[3] / "data/synthetic/quick_commerce_v1.csv"
@@ -95,6 +96,33 @@ def test_fixture_resume(owner):
             "select count(*) from feedback_dataset where dataset_id=%s",
             (status["dataset_id"],),
         ).fetchone() == (1120,)
+    assert status["analysis"]["state"] == "queued"
+    assert run_next()
+    result = client.get(root + "/jobs/" + jid).json()["analysis"]
+    assert result["state"] == "ready", result
+    assert result["processed"] == 1120 and 0 < result["unknown_count"] < 1120
+    with psycopg.connect(os.environ["MIGRATION_DATABASE_URL"]) as admin:
+        rid = result["id"]
+        assert admin.execute(
+            "select count(*) from embeddings where model_run_id=%s and vector_dims(embedding)=384",
+            (rid,),
+        ).fetchone() == (1120,)
+        assert admin.execute(
+            "select count(distinct feedback_revision_id) from predictions where model_run_id=%s and task='intent'",
+            (rid,),
+        ).fetchone() == (1120,)
+        assert admin.execute(
+            "select count(*) from cluster_members where model_run_id=%s and cluster_id=-1",
+            (rid,),
+        ).fetchone() == (result["unknown_count"],)
+        assert (
+            admin.execute(
+                "select count(*) from topic_assignments where model_run_id=%s", (rid,)
+            ).fetchone()[0]
+            > 1120
+        )
+    with psycopg.connect(os.environ["DATABASE_URL"]) as db:
+        assert db.execute("select count(*) from model_runs").fetchone() == (0,)
     app.dependency_overrides[identity] = uuid4
     assert client.get(root + "/jobs/" + jid).status_code == 404
     assert client.get(root + "/products").status_code == 404
@@ -179,3 +207,30 @@ def test_viewer_and_foreign_source(owner):
             (str(viewer), other),
         )
         assert db.execute("select count(*) from products").fetchone() == (0,)
+
+
+def test_missing_model_retry(owner, monkeypatch, tmp_path):
+    from productpulse_ml import encoder
+    from worker import analysis
+
+    client, root, _ = owner
+    jid = submit(owner, b"product,text\nDemo Grocery A,No refund yet")
+    assert not batch(claim())
+    path = root + "/jobs/" + jid
+    monkeypatch.setenv("PULSE_ENCODER", "minilm")
+    monkeypatch.setattr(analysis, "CACHE", tmp_path)
+    monkeypatch.setattr(encoder, "CACHE", tmp_path)
+    encoder.load_encoder.cache_clear()
+    assert run_next()
+    job = client.get(path).json()
+    assert job["state"] == "succeeded" and job["inserted"] == 1
+    assert job["analysis"]["error_code"] == "model_unavailable"
+    assert client.post(path + "/analysis/retry").status_code == 202
+    assert client.post(path + "/analysis/retry").status_code == 409
+    monkeypatch.setenv("PULSE_ENCODER", "auto")
+    assert run_next()
+    retried = client.get(path).json()
+    assert retried["analysis"]["state"] == "ready"
+    assert retried["analysis"]["encoder"] == "lexical"
+    assert retried["analysis"]["id"] != job["analysis"]["id"]
+    assert retried["inserted"] == 1 and not run_next()

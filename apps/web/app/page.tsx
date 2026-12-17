@@ -24,6 +24,14 @@ type Preview = {
 	errors: { row: number; reason: string }[];
 };
 type Job = {
+	analysis?: {
+		id: string;
+		state: string;
+		processed: number;
+		unknown_count: number;
+		error_code: string | null;
+		encoder: string | null;
+	} | null;
 	id: string;
 	state: string;
 	seen: number;
@@ -112,7 +120,11 @@ export default function Home() {
 		if (saved) setJob(await call(`${base}/jobs/${saved}`));
 	}
 	const jid = job?.id;
-	const active = job?.state === "queued" || job?.state === "running";
+	const active =
+		job?.state === "queued" ||
+		job?.state === "running" ||
+		job?.analysis?.state === "queued" ||
+		job?.analysis?.state === "running";
 	useEffect(() => {
 		if (!jid || !active) return;
 		let live = true;
@@ -441,6 +453,44 @@ export default function Home() {
 											updated · {job.duplicates} duplicates · {job.rejected}{" "}
 											rejected
 										</p>
+										{job.analysis && (
+											<div>
+												<h3>Analysis {job.analysis.state}</h3>
+												{job.analysis.state === "ready" && (
+													<p>
+														{job.analysis.processed} processed ·{" "}
+														{job.analysis.unknown_count} without a topic ·{" "}
+														{job.analysis.encoder === "minilm"
+															? "Multilingual MiniLM"
+															: "Lexical fallback"}{" "}
+														· Experimental synthetic baseline
+													</p>
+												)}
+												{job.analysis.state === "failed" && (
+													<p>
+														Import retained. Analysis stopped (
+														{job.analysis.error_code}). Check the model cache
+														and source permissions.
+														<button
+															type="button"
+															onClick={() =>
+																run(async () => {
+																	await call(
+																		`${root}/jobs/${job.id}/analysis/retry`,
+																		{},
+																	);
+																	setJob(
+																		await call<Job>(`${root}/jobs/${job.id}`),
+																	);
+																})
+															}
+														>
+															Retry analysis
+														</button>
+													</p>
+												)}
+											</div>
+										)}
 										{job.rejected > 0 && (
 											<button
 												type="button"
