@@ -34,3 +34,7 @@ checksum_sha256: null
 ```
 
 Before access, verify upstream authority, applicable privacy obligations, duration and each intended use per §6.1. After approval record actual collection time, content hash and the frozen permission snapshot. Recheck on terms changes. Never pool real and synthetic reporting.
+
+## M2 authored source
+
+[Annotations v1](../data/manifests/annotations_v1.json) is a separate internal fictional source for training and evaluation. The project maintainer controls the examples and removal. No user data, external processing, collection date or geographic claim applies. Removal requires invalidating the baseline, reports and derived outputs together. MiniLM is a model dependency with separate upstream rights documented in the [model card](model_card.md).

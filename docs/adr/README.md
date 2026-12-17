@@ -32,3 +32,11 @@ Migration authority provisions separate API and worker logins. Transaction-local
 ## ADR-010 · M1 multi-product imports
 
 The bundled CSV contains two products. A strict one-source dataset would require splitting the file and complicate the required single-file reconciliation. M1 binds one registered source to each selected product, freezes the bindings in a workspace dataset and stores each feedback source separately. The same checksum in one workspace reuses the prior job or conflicts on changed mapping. M1 uses redacted JSONB bodies for bounded fictional rows while relationships use relational keys. Before later analytics, migrate searchable fields into typed columns and review the dataset-source relationship against §8.
+
+## ADR-011 · M2 CPU inference and abstention
+
+The M0 import fixture repeats seven templates and would overstate performance under row-level splitting. Use 50 separately authored synthetic examples for the engineering baseline. No human quality gate can be evaluated. The pinned quantized ONNX export of multilingual MiniLM supports local CPU inference without a training stack. A verified cache is optional. The alternative full PyTorch stack, UMAP/HDBSCAN and transformer tuning add cost without a credible comparison corpus. Retain K-means candidates and a distinct shared keyword/linear taxonomy. Surface character TF-IDF as a different encoder. Do not compare vector coordinates across versions.
+
+## ADR-012 · Immutable analysis inputs
+
+Reading current feedback after an import could select a later revision. Pin the revision on new dataset memberships. Queue a separate model run with the final import commit and publish all outputs in one transaction. Old M1 memberships remain unpinned. Failed runs retain their state and retries use new IDs. Results are normalized by revision and run. The initial topic dictionary is code-versioned and cluster members use run-scoped integer IDs. Editable taxonomy and snapshot lifecycle remain outside M2.

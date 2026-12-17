@@ -37,3 +37,16 @@ The final local mingw32-make migrate test seed-demo smoke passed with 10 Python 
 
 ### Deviations
 The local demo uses a fixture reader and a single local owner. The signed API option uses a pinned public key. No managed browser login or live provider is configured. The import job ID is also the status handle. Mapping covers multiple products in a single workspace dataset with a source snapshot per product. Feedback bodies use JSONB with validation in Python. Preview and dataset metadata record the inferred date range. The root web page combines workspace selection and imports. This build lacks full REST pagination, product editing, near-duplicate flags, private-data controls and production operations. The handoff lists remaining checks and prerequisites.
+
+## M2 checkpoint · 17 December 2026
+
+**Local synthetic engineering gate verified.** Code 5ae9e64. See [M2 handoff](M2_HANDOFF.md) and [evaluation](evaluation_report.md). The owner retains the push. No hosted M2 result is claimed.
+
+- PP-009 added an annotation protocol, frozen synthetic splits, explicit word and character TF-IDF training, a numeric model artifact and offline scoring.
+- PP-010 added pinned MiniLM CPU inference and a separately identified lexical fallback.
+- PP-011 added pooled candidate clustering with fixed seed, duplicate-text reuse and a noise bucket.
+- PP-012 added revision pins, separate leased model runs, role-scoped predictions, vectors, assignments and cluster membership, plus analysis status and retry.
+
+The initial tokenizer 1.0 API lacked enable_truncation. Pinning 0.22.2 restored chunked encoding. The local migration upgraded M1 to m2_retry. Fresh test databases also migrated. The final mingw32-make migrate test seed-demo smoke passed with 14 pytest tests, one Vitest test, three Chromium tests, formatting, lint, type checking and a production build. A separate run with an empty cache passed fixture integration and all three browser checks. The original CSV, sidecar and manifest were unchanged. Model cache checksums passed. Explicit training, dev scoring and test scoring ran locally.
+
+The separate authored corpus substitutes for unavailable human data and held-out generator configurations. Metrics are experimental. No quality target or deployment is claimed. See ADR-011 and ADR-012. No M3 work was started.
