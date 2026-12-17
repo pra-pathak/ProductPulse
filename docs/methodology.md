@@ -1,0 +1,6 @@
+# Fictional fixture and label guide
+Seed 1729 generates 20 independent IDs per fictional product per scenario day over 1–28 November 2026. Every hundredth ID repeats verbatim. Empty fields denote unknown. Locale comes from scenario metadata. Dates are UTC. The manifest clock is fictional. For Demo Grocery A the refund template changes from 2 to 8 of 20 slots on day 22. B stays at 2. These are generation parameters before missing-date and scope exclusions, unrelated to customer behavior.
+
+Join the labels sidecar by external_id only for tests. Space-separated intents and topics can each have multiple values. Mark problem for experienced friction, praise for positive appraisal, feature_request for requested changes, question for information seeking and other when none apply. Use mixed for both polarities, neutral for factual text and unknown for ambiguity. Ratings are randomized independently. Outliers have no assigned topic. English, Hindi and code-switched Hinglish tags are authored.
+
+Seven repeated templates deliberately test duplicate handling. The fixture cannot establish generalization. Never use labels as inputs. Group identical and near-duplicate templates and source IDs across splits and reserve unseen configurations before future evaluation. No split or training occurs in M0.

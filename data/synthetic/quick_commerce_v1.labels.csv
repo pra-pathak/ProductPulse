@@ -1,0 +1,1121 @@
+external_id,template_group,sentiment,intents,topics,outlier
+syn-0001,0,negative,problem question,refund,False
+syn-0002,5,negative,problem,checkout offers,False
+syn-0003,1,mixed,problem praise,delivery support,False
+syn-0004,6,neutral,question,address,False
+syn-0005,3,positive,praise,freshness,False
+syn-0006,1,mixed,problem praise,delivery support,False
+syn-0007,6,neutral,question,address,False
+syn-0008,2,neutral,feature_request,stock,False
+syn-0009,2,neutral,feature_request,stock,False
+syn-0010,6,neutral,question,address,False
+syn-0011,6,neutral,question,address,False
+syn-0012,3,positive,praise,freshness,False
+syn-0013,5,negative,problem,checkout offers,False
+syn-0014,4,unknown,other,,True
+syn-0015,5,negative,problem,checkout offers,False
+syn-0016,3,positive,praise,freshness,False
+syn-0017,2,neutral,feature_request,stock,False
+syn-0018,0,negative,problem question,refund,False
+syn-0019,3,positive,praise,freshness,False
+syn-0020,2,neutral,feature_request,stock,False
+syn-0021,3,positive,praise,freshness,False
+syn-0022,4,unknown,other,,True
+syn-0023,1,mixed,problem praise,delivery support,False
+syn-0024,3,positive,praise,freshness,False
+syn-0025,2,neutral,feature_request,stock,False
+syn-0026,3,positive,praise,freshness,False
+syn-0027,6,neutral,question,address,False
+syn-0028,6,neutral,question,address,False
+syn-0029,4,unknown,other,,True
+syn-0030,6,neutral,question,address,False
+syn-0031,1,mixed,problem praise,delivery support,False
+syn-0032,3,positive,praise,freshness,False
+syn-0033,4,unknown,other,,True
+syn-0034,3,positive,praise,freshness,False
+syn-0035,0,negative,problem question,refund,False
+syn-0036,1,mixed,problem praise,delivery support,False
+syn-0037,0,negative,problem question,refund,False
+syn-0038,2,neutral,feature_request,stock,False
+syn-0039,2,neutral,feature_request,stock,False
+syn-0040,5,negative,problem,checkout offers,False
+syn-0041,6,neutral,question,address,False
+syn-0042,5,negative,problem,checkout offers,False
+syn-0043,2,neutral,feature_request,stock,False
+syn-0044,1,mixed,problem praise,delivery support,False
+syn-0045,0,negative,problem question,refund,False
+syn-0046,6,neutral,question,address,False
+syn-0047,3,positive,praise,freshness,False
+syn-0048,5,negative,problem,checkout offers,False
+syn-0049,0,negative,problem question,refund,False
+syn-0050,5,negative,problem,checkout offers,False
+syn-0051,1,mixed,problem praise,delivery support,False
+syn-0052,2,neutral,feature_request,stock,False
+syn-0053,3,positive,praise,freshness,False
+syn-0054,3,positive,praise,freshness,False
+syn-0055,6,neutral,question,address,False
+syn-0056,4,unknown,other,,True
+syn-0057,1,mixed,problem praise,delivery support,False
+syn-0058,4,unknown,other,,True
+syn-0059,2,neutral,feature_request,stock,False
+syn-0060,2,neutral,feature_request,stock,False
+syn-0061,0,negative,problem question,refund,False
+syn-0062,0,negative,problem question,refund,False
+syn-0063,4,unknown,other,,True
+syn-0064,3,positive,praise,freshness,False
+syn-0065,5,negative,problem,checkout offers,False
+syn-0066,6,neutral,question,address,False
+syn-0067,1,mixed,problem praise,delivery support,False
+syn-0068,2,neutral,feature_request,stock,False
+syn-0069,6,neutral,question,address,False
+syn-0070,5,negative,problem,checkout offers,False
+syn-0071,6,neutral,question,address,False
+syn-0072,2,neutral,feature_request,stock,False
+syn-0073,5,negative,problem,checkout offers,False
+syn-0074,1,mixed,problem praise,delivery support,False
+syn-0075,4,unknown,other,,True
+syn-0076,4,unknown,other,,True
+syn-0077,3,positive,praise,freshness,False
+syn-0078,4,unknown,other,,True
+syn-0079,4,unknown,other,,True
+syn-0080,1,mixed,problem praise,delivery support,False
+syn-0081,6,neutral,question,address,False
+syn-0082,2,neutral,feature_request,stock,False
+syn-0083,5,negative,problem,checkout offers,False
+syn-0084,2,neutral,feature_request,stock,False
+syn-0085,4,unknown,other,,True
+syn-0086,4,unknown,other,,True
+syn-0087,1,mixed,problem praise,delivery support,False
+syn-0088,4,unknown,other,,True
+syn-0089,3,positive,praise,freshness,False
+syn-0090,6,neutral,question,address,False
+syn-0091,3,positive,praise,freshness,False
+syn-0092,1,mixed,problem praise,delivery support,False
+syn-0093,3,positive,praise,freshness,False
+syn-0094,4,unknown,other,,True
+syn-0095,5,negative,problem,checkout offers,False
+syn-0096,1,mixed,problem praise,delivery support,False
+syn-0097,1,mixed,problem praise,delivery support,False
+syn-0098,0,negative,problem question,refund,False
+syn-0099,0,negative,problem question,refund,False
+syn-0100,5,negative,problem,checkout offers,False
+syn-0101,0,negative,problem question,refund,False
+syn-0102,1,mixed,problem praise,delivery support,False
+syn-0103,2,neutral,feature_request,stock,False
+syn-0104,4,unknown,other,,True
+syn-0105,0,negative,problem question,refund,False
+syn-0106,4,unknown,other,,True
+syn-0107,3,positive,praise,freshness,False
+syn-0108,2,neutral,feature_request,stock,False
+syn-0109,6,neutral,question,address,False
+syn-0110,5,negative,problem,checkout offers,False
+syn-0111,3,positive,praise,freshness,False
+syn-0112,1,mixed,problem praise,delivery support,False
+syn-0113,6,neutral,question,address,False
+syn-0114,4,unknown,other,,True
+syn-0115,1,mixed,problem praise,delivery support,False
+syn-0116,3,positive,praise,freshness,False
+syn-0117,1,mixed,problem praise,delivery support,False
+syn-0118,1,mixed,problem praise,delivery support,False
+syn-0119,2,neutral,feature_request,stock,False
+syn-0120,3,positive,praise,freshness,False
+syn-0121,5,negative,problem,checkout offers,False
+syn-0122,1,mixed,problem praise,delivery support,False
+syn-0123,6,neutral,question,address,False
+syn-0124,4,unknown,other,,True
+syn-0125,6,neutral,question,address,False
+syn-0126,4,unknown,other,,True
+syn-0127,2,neutral,feature_request,stock,False
+syn-0128,4,unknown,other,,True
+syn-0129,4,unknown,other,,True
+syn-0130,3,positive,praise,freshness,False
+syn-0131,3,positive,praise,freshness,False
+syn-0132,6,neutral,question,address,False
+syn-0133,2,neutral,feature_request,stock,False
+syn-0134,6,neutral,question,address,False
+syn-0135,0,negative,problem question,refund,False
+syn-0136,5,negative,problem,checkout offers,False
+syn-0137,1,mixed,problem praise,delivery support,False
+syn-0138,3,positive,praise,freshness,False
+syn-0139,0,negative,problem question,refund,False
+syn-0140,2,neutral,feature_request,stock,False
+syn-0141,3,positive,praise,freshness,False
+syn-0142,0,negative,problem question,refund,False
+syn-0143,2,neutral,feature_request,stock,False
+syn-0144,3,positive,praise,freshness,False
+syn-0145,1,mixed,problem praise,delivery support,False
+syn-0146,5,negative,problem,checkout offers,False
+syn-0147,4,unknown,other,,True
+syn-0148,5,negative,problem,checkout offers,False
+syn-0149,2,neutral,feature_request,stock,False
+syn-0150,1,mixed,problem praise,delivery support,False
+syn-0151,4,unknown,other,,True
+syn-0152,2,neutral,feature_request,stock,False
+syn-0153,5,negative,problem,checkout offers,False
+syn-0154,6,neutral,question,address,False
+syn-0155,6,neutral,question,address,False
+syn-0156,4,unknown,other,,True
+syn-0157,3,positive,praise,freshness,False
+syn-0158,6,neutral,question,address,False
+syn-0159,0,negative,problem question,refund,False
+syn-0160,3,positive,praise,freshness,False
+syn-0161,1,mixed,problem praise,delivery support,False
+syn-0162,2,neutral,feature_request,stock,False
+syn-0163,0,negative,problem question,refund,False
+syn-0164,5,negative,problem,checkout offers,False
+syn-0165,4,unknown,other,,True
+syn-0166,5,negative,problem,checkout offers,False
+syn-0167,5,negative,problem,checkout offers,False
+syn-0168,6,neutral,question,address,False
+syn-0169,1,mixed,problem praise,delivery support,False
+syn-0170,4,unknown,other,,True
+syn-0171,3,positive,praise,freshness,False
+syn-0172,5,negative,problem,checkout offers,False
+syn-0173,3,positive,praise,freshness,False
+syn-0174,3,positive,praise,freshness,False
+syn-0175,0,negative,problem question,refund,False
+syn-0176,1,mixed,problem praise,delivery support,False
+syn-0177,2,neutral,feature_request,stock,False
+syn-0178,1,mixed,problem praise,delivery support,False
+syn-0179,4,unknown,other,,True
+syn-0180,6,neutral,question,address,False
+syn-0181,2,neutral,feature_request,stock,False
+syn-0182,5,negative,problem,checkout offers,False
+syn-0183,6,neutral,question,address,False
+syn-0184,5,negative,problem,checkout offers,False
+syn-0185,6,neutral,question,address,False
+syn-0186,0,negative,problem question,refund,False
+syn-0187,6,neutral,question,address,False
+syn-0188,2,neutral,feature_request,stock,False
+syn-0189,4,unknown,other,,True
+syn-0190,1,mixed,problem praise,delivery support,False
+syn-0191,0,negative,problem question,refund,False
+syn-0192,3,positive,praise,freshness,False
+syn-0193,6,neutral,question,address,False
+syn-0194,5,negative,problem,checkout offers,False
+syn-0195,1,mixed,problem praise,delivery support,False
+syn-0196,1,mixed,problem praise,delivery support,False
+syn-0197,2,neutral,feature_request,stock,False
+syn-0198,5,negative,problem,checkout offers,False
+syn-0199,1,mixed,problem praise,delivery support,False
+syn-0200,5,negative,problem,checkout offers,False
+syn-0201,3,positive,praise,freshness,False
+syn-0202,6,neutral,question,address,False
+syn-0203,6,neutral,question,address,False
+syn-0204,1,mixed,problem praise,delivery support,False
+syn-0205,6,neutral,question,address,False
+syn-0206,4,unknown,other,,True
+syn-0207,2,neutral,feature_request,stock,False
+syn-0208,1,mixed,problem praise,delivery support,False
+syn-0209,2,neutral,feature_request,stock,False
+syn-0210,1,mixed,problem praise,delivery support,False
+syn-0211,4,unknown,other,,True
+syn-0212,5,negative,problem,checkout offers,False
+syn-0213,0,negative,problem question,refund,False
+syn-0214,2,neutral,feature_request,stock,False
+syn-0215,5,negative,problem,checkout offers,False
+syn-0216,3,positive,praise,freshness,False
+syn-0217,6,neutral,question,address,False
+syn-0218,4,unknown,other,,True
+syn-0219,0,negative,problem question,refund,False
+syn-0220,5,negative,problem,checkout offers,False
+syn-0221,2,neutral,feature_request,stock,False
+syn-0222,0,negative,problem question,refund,False
+syn-0223,4,unknown,other,,True
+syn-0224,6,neutral,question,address,False
+syn-0225,5,negative,problem,checkout offers,False
+syn-0226,2,neutral,feature_request,stock,False
+syn-0227,5,negative,problem,checkout offers,False
+syn-0228,2,neutral,feature_request,stock,False
+syn-0229,1,mixed,problem praise,delivery support,False
+syn-0230,4,unknown,other,,True
+syn-0231,1,mixed,problem praise,delivery support,False
+syn-0232,0,negative,problem question,refund,False
+syn-0233,2,neutral,feature_request,stock,False
+syn-0234,5,negative,problem,checkout offers,False
+syn-0235,5,negative,problem,checkout offers,False
+syn-0236,3,positive,praise,freshness,False
+syn-0237,6,neutral,question,address,False
+syn-0238,5,negative,problem,checkout offers,False
+syn-0239,5,negative,problem,checkout offers,False
+syn-0240,5,negative,problem,checkout offers,False
+syn-0241,4,unknown,other,,True
+syn-0242,4,unknown,other,,True
+syn-0243,3,positive,praise,freshness,False
+syn-0244,5,negative,problem,checkout offers,False
+syn-0245,3,positive,praise,freshness,False
+syn-0246,3,positive,praise,freshness,False
+syn-0247,4,unknown,other,,True
+syn-0248,0,negative,problem question,refund,False
+syn-0249,0,negative,problem question,refund,False
+syn-0250,2,neutral,feature_request,stock,False
+syn-0251,5,negative,problem,checkout offers,False
+syn-0252,6,neutral,question,address,False
+syn-0253,6,neutral,question,address,False
+syn-0254,2,neutral,feature_request,stock,False
+syn-0255,2,neutral,feature_request,stock,False
+syn-0256,2,neutral,feature_request,stock,False
+syn-0257,1,mixed,problem praise,delivery support,False
+syn-0258,6,neutral,question,address,False
+syn-0259,3,positive,praise,freshness,False
+syn-0260,6,neutral,question,address,False
+syn-0261,2,neutral,feature_request,stock,False
+syn-0262,3,positive,praise,freshness,False
+syn-0263,2,neutral,feature_request,stock,False
+syn-0264,2,neutral,feature_request,stock,False
+syn-0265,3,positive,praise,freshness,False
+syn-0266,5,negative,problem,checkout offers,False
+syn-0267,3,positive,praise,freshness,False
+syn-0268,1,mixed,problem praise,delivery support,False
+syn-0269,4,unknown,other,,True
+syn-0270,5,negative,problem,checkout offers,False
+syn-0271,4,unknown,other,,True
+syn-0272,4,unknown,other,,True
+syn-0273,0,negative,problem question,refund,False
+syn-0274,5,negative,problem,checkout offers,False
+syn-0275,6,neutral,question,address,False
+syn-0276,6,neutral,question,address,False
+syn-0277,2,neutral,feature_request,stock,False
+syn-0278,4,unknown,other,,True
+syn-0279,0,negative,problem question,refund,False
+syn-0280,6,neutral,question,address,False
+syn-0281,2,neutral,feature_request,stock,False
+syn-0282,2,neutral,feature_request,stock,False
+syn-0283,4,unknown,other,,True
+syn-0284,5,negative,problem,checkout offers,False
+syn-0285,1,mixed,problem praise,delivery support,False
+syn-0286,2,neutral,feature_request,stock,False
+syn-0287,6,neutral,question,address,False
+syn-0288,1,mixed,problem praise,delivery support,False
+syn-0289,3,positive,praise,freshness,False
+syn-0290,1,mixed,problem praise,delivery support,False
+syn-0291,6,neutral,question,address,False
+syn-0292,2,neutral,feature_request,stock,False
+syn-0293,5,negative,problem,checkout offers,False
+syn-0294,5,negative,problem,checkout offers,False
+syn-0295,0,negative,problem question,refund,False
+syn-0296,0,negative,problem question,refund,False
+syn-0297,6,neutral,question,address,False
+syn-0298,6,neutral,question,address,False
+syn-0299,3,positive,praise,freshness,False
+syn-0300,3,positive,praise,freshness,False
+syn-0301,1,mixed,problem praise,delivery support,False
+syn-0302,1,mixed,problem praise,delivery support,False
+syn-0303,0,negative,problem question,refund,False
+syn-0304,1,mixed,problem praise,delivery support,False
+syn-0305,0,negative,problem question,refund,False
+syn-0306,5,negative,problem,checkout offers,False
+syn-0307,5,negative,problem,checkout offers,False
+syn-0308,3,positive,praise,freshness,False
+syn-0309,1,mixed,problem praise,delivery support,False
+syn-0310,1,mixed,problem praise,delivery support,False
+syn-0311,4,unknown,other,,True
+syn-0312,2,neutral,feature_request,stock,False
+syn-0313,3,positive,praise,freshness,False
+syn-0314,2,neutral,feature_request,stock,False
+syn-0315,1,mixed,problem praise,delivery support,False
+syn-0316,4,unknown,other,,True
+syn-0317,6,neutral,question,address,False
+syn-0318,6,neutral,question,address,False
+syn-0319,5,negative,problem,checkout offers,False
+syn-0320,2,neutral,feature_request,stock,False
+syn-0321,1,mixed,problem praise,delivery support,False
+syn-0322,4,unknown,other,,True
+syn-0323,6,neutral,question,address,False
+syn-0324,1,mixed,problem praise,delivery support,False
+syn-0325,6,neutral,question,address,False
+syn-0326,1,mixed,problem praise,delivery support,False
+syn-0327,4,unknown,other,,True
+syn-0328,3,positive,praise,freshness,False
+syn-0329,6,neutral,question,address,False
+syn-0330,2,neutral,feature_request,stock,False
+syn-0331,2,neutral,feature_request,stock,False
+syn-0332,2,neutral,feature_request,stock,False
+syn-0333,0,negative,problem question,refund,False
+syn-0334,4,unknown,other,,True
+syn-0335,4,unknown,other,,True
+syn-0336,5,negative,problem,checkout offers,False
+syn-0337,0,negative,problem question,refund,False
+syn-0338,6,neutral,question,address,False
+syn-0339,1,mixed,problem praise,delivery support,False
+syn-0340,1,mixed,problem praise,delivery support,False
+syn-0341,2,neutral,feature_request,stock,False
+syn-0342,1,mixed,problem praise,delivery support,False
+syn-0343,0,negative,problem question,refund,False
+syn-0344,1,mixed,problem praise,delivery support,False
+syn-0345,1,mixed,problem praise,delivery support,False
+syn-0346,2,neutral,feature_request,stock,False
+syn-0347,4,unknown,other,,True
+syn-0348,4,unknown,other,,True
+syn-0349,5,negative,problem,checkout offers,False
+syn-0350,5,negative,problem,checkout offers,False
+syn-0351,2,neutral,feature_request,stock,False
+syn-0352,3,positive,praise,freshness,False
+syn-0353,0,negative,problem question,refund,False
+syn-0354,6,neutral,question,address,False
+syn-0355,1,mixed,problem praise,delivery support,False
+syn-0356,2,neutral,feature_request,stock,False
+syn-0357,2,neutral,feature_request,stock,False
+syn-0358,6,neutral,question,address,False
+syn-0359,2,neutral,feature_request,stock,False
+syn-0360,4,unknown,other,,True
+syn-0361,3,positive,praise,freshness,False
+syn-0362,0,negative,problem question,refund,False
+syn-0363,2,neutral,feature_request,stock,False
+syn-0364,5,negative,problem,checkout offers,False
+syn-0365,5,negative,problem,checkout offers,False
+syn-0366,6,neutral,question,address,False
+syn-0367,2,neutral,feature_request,stock,False
+syn-0368,3,positive,praise,freshness,False
+syn-0369,0,negative,problem question,refund,False
+syn-0370,1,mixed,problem praise,delivery support,False
+syn-0371,6,neutral,question,address,False
+syn-0372,5,negative,problem,checkout offers,False
+syn-0373,4,unknown,other,,True
+syn-0374,2,neutral,feature_request,stock,False
+syn-0375,4,unknown,other,,True
+syn-0376,5,negative,problem,checkout offers,False
+syn-0377,4,unknown,other,,True
+syn-0378,5,negative,problem,checkout offers,False
+syn-0379,4,unknown,other,,True
+syn-0380,4,unknown,other,,True
+syn-0381,1,mixed,problem praise,delivery support,False
+syn-0382,6,neutral,question,address,False
+syn-0383,6,neutral,question,address,False
+syn-0384,2,neutral,feature_request,stock,False
+syn-0385,0,negative,problem question,refund,False
+syn-0386,6,neutral,question,address,False
+syn-0387,1,mixed,problem praise,delivery support,False
+syn-0388,6,neutral,question,address,False
+syn-0389,6,neutral,question,address,False
+syn-0390,5,negative,problem,checkout offers,False
+syn-0391,3,positive,praise,freshness,False
+syn-0392,1,mixed,problem praise,delivery support,False
+syn-0393,4,unknown,other,,True
+syn-0394,5,negative,problem,checkout offers,False
+syn-0395,5,negative,problem,checkout offers,False
+syn-0396,6,neutral,question,address,False
+syn-0397,0,negative,problem question,refund,False
+syn-0398,2,neutral,feature_request,stock,False
+syn-0399,4,unknown,other,,True
+syn-0400,6,neutral,question,address,False
+syn-0401,6,neutral,question,address,False
+syn-0402,4,unknown,other,,True
+syn-0403,2,neutral,feature_request,stock,False
+syn-0404,2,neutral,feature_request,stock,False
+syn-0405,5,negative,problem,checkout offers,False
+syn-0406,5,negative,problem,checkout offers,False
+syn-0407,0,negative,problem question,refund,False
+syn-0408,3,positive,praise,freshness,False
+syn-0409,6,neutral,question,address,False
+syn-0410,6,neutral,question,address,False
+syn-0411,0,negative,problem question,refund,False
+syn-0412,1,mixed,problem praise,delivery support,False
+syn-0413,4,unknown,other,,True
+syn-0414,6,neutral,question,address,False
+syn-0415,3,positive,praise,freshness,False
+syn-0416,2,neutral,feature_request,stock,False
+syn-0417,4,unknown,other,,True
+syn-0418,4,unknown,other,,True
+syn-0419,1,mixed,problem praise,delivery support,False
+syn-0420,2,neutral,feature_request,stock,False
+syn-0421,4,unknown,other,,True
+syn-0422,3,positive,praise,freshness,False
+syn-0423,6,neutral,question,address,False
+syn-0424,5,negative,problem,checkout offers,False
+syn-0425,2,neutral,feature_request,stock,False
+syn-0426,0,negative,problem question,refund,False
+syn-0427,4,unknown,other,,True
+syn-0428,2,neutral,feature_request,stock,False
+syn-0429,3,positive,praise,freshness,False
+syn-0430,6,neutral,question,address,False
+syn-0431,1,mixed,problem praise,delivery support,False
+syn-0432,1,mixed,problem praise,delivery support,False
+syn-0433,1,mixed,problem praise,delivery support,False
+syn-0434,5,negative,problem,checkout offers,False
+syn-0435,3,positive,praise,freshness,False
+syn-0436,2,neutral,feature_request,stock,False
+syn-0437,2,neutral,feature_request,stock,False
+syn-0438,0,negative,problem question,refund,False
+syn-0439,3,positive,praise,freshness,False
+syn-0440,1,mixed,problem praise,delivery support,False
+syn-0441,1,mixed,problem praise,delivery support,False
+syn-0442,4,unknown,other,,True
+syn-0443,6,neutral,question,address,False
+syn-0444,4,unknown,other,,True
+syn-0445,2,neutral,feature_request,stock,False
+syn-0446,5,negative,problem,checkout offers,False
+syn-0447,0,negative,problem question,refund,False
+syn-0448,1,mixed,problem praise,delivery support,False
+syn-0449,0,negative,problem question,refund,False
+syn-0450,3,positive,praise,freshness,False
+syn-0451,2,neutral,feature_request,stock,False
+syn-0452,5,negative,problem,checkout offers,False
+syn-0453,5,negative,problem,checkout offers,False
+syn-0454,1,mixed,problem praise,delivery support,False
+syn-0455,1,mixed,problem praise,delivery support,False
+syn-0456,1,mixed,problem praise,delivery support,False
+syn-0457,3,positive,praise,freshness,False
+syn-0458,4,unknown,other,,True
+syn-0459,3,positive,praise,freshness,False
+syn-0460,4,unknown,other,,True
+syn-0461,1,mixed,problem praise,delivery support,False
+syn-0462,6,neutral,question,address,False
+syn-0463,4,unknown,other,,True
+syn-0464,4,unknown,other,,True
+syn-0465,5,negative,problem,checkout offers,False
+syn-0466,5,negative,problem,checkout offers,False
+syn-0467,1,mixed,problem praise,delivery support,False
+syn-0468,3,positive,praise,freshness,False
+syn-0469,0,negative,problem question,refund,False
+syn-0470,5,negative,problem,checkout offers,False
+syn-0471,5,negative,problem,checkout offers,False
+syn-0472,2,neutral,feature_request,stock,False
+syn-0473,6,neutral,question,address,False
+syn-0474,0,negative,problem question,refund,False
+syn-0475,2,neutral,feature_request,stock,False
+syn-0476,5,negative,problem,checkout offers,False
+syn-0477,2,neutral,feature_request,stock,False
+syn-0478,6,neutral,question,address,False
+syn-0479,2,neutral,feature_request,stock,False
+syn-0480,4,unknown,other,,True
+syn-0481,4,unknown,other,,True
+syn-0482,2,neutral,feature_request,stock,False
+syn-0483,6,neutral,question,address,False
+syn-0484,6,neutral,question,address,False
+syn-0485,2,neutral,feature_request,stock,False
+syn-0486,1,mixed,problem praise,delivery support,False
+syn-0487,0,negative,problem question,refund,False
+syn-0488,0,negative,problem question,refund,False
+syn-0489,2,neutral,feature_request,stock,False
+syn-0490,5,negative,problem,checkout offers,False
+syn-0491,6,neutral,question,address,False
+syn-0492,3,positive,praise,freshness,False
+syn-0493,5,negative,problem,checkout offers,False
+syn-0494,1,mixed,problem praise,delivery support,False
+syn-0495,6,neutral,question,address,False
+syn-0496,3,positive,praise,freshness,False
+syn-0497,1,mixed,problem praise,delivery support,False
+syn-0498,3,positive,praise,freshness,False
+syn-0499,2,neutral,feature_request,stock,False
+syn-0500,2,neutral,feature_request,stock,False
+syn-0501,2,neutral,feature_request,stock,False
+syn-0502,1,mixed,problem praise,delivery support,False
+syn-0503,3,positive,praise,freshness,False
+syn-0504,6,neutral,question,address,False
+syn-0505,3,positive,praise,freshness,False
+syn-0506,3,positive,praise,freshness,False
+syn-0507,0,negative,problem question,refund,False
+syn-0508,3,positive,praise,freshness,False
+syn-0509,5,negative,problem,checkout offers,False
+syn-0510,5,negative,problem,checkout offers,False
+syn-0511,4,unknown,other,,True
+syn-0512,2,neutral,feature_request,stock,False
+syn-0513,6,neutral,question,address,False
+syn-0514,2,neutral,feature_request,stock,False
+syn-0515,2,neutral,feature_request,stock,False
+syn-0516,0,negative,problem question,refund,False
+syn-0517,6,neutral,question,address,False
+syn-0518,5,negative,problem,checkout offers,False
+syn-0519,2,neutral,feature_request,stock,False
+syn-0520,4,unknown,other,,True
+syn-0521,2,neutral,feature_request,stock,False
+syn-0522,2,neutral,feature_request,stock,False
+syn-0523,6,neutral,question,address,False
+syn-0524,0,negative,problem question,refund,False
+syn-0525,6,neutral,question,address,False
+syn-0526,4,unknown,other,,True
+syn-0527,2,neutral,feature_request,stock,False
+syn-0528,5,negative,problem,checkout offers,False
+syn-0529,3,positive,praise,freshness,False
+syn-0530,4,unknown,other,,True
+syn-0531,6,neutral,question,address,False
+syn-0532,2,neutral,feature_request,stock,False
+syn-0533,2,neutral,feature_request,stock,False
+syn-0534,0,negative,problem question,refund,False
+syn-0535,6,neutral,question,address,False
+syn-0536,3,positive,praise,freshness,False
+syn-0537,5,negative,problem,checkout offers,False
+syn-0538,5,negative,problem,checkout offers,False
+syn-0539,4,unknown,other,,True
+syn-0540,1,mixed,problem praise,delivery support,False
+syn-0541,2,neutral,feature_request,stock,False
+syn-0542,2,neutral,feature_request,stock,False
+syn-0543,6,neutral,question,address,False
+syn-0544,4,unknown,other,,True
+syn-0545,5,negative,problem,checkout offers,False
+syn-0546,4,unknown,other,,True
+syn-0547,5,negative,problem,checkout offers,False
+syn-0548,1,mixed,problem praise,delivery support,False
+syn-0549,3,positive,praise,freshness,False
+syn-0550,0,negative,problem question,refund,False
+syn-0551,2,neutral,feature_request,stock,False
+syn-0552,3,positive,praise,freshness,False
+syn-0553,6,neutral,question,address,False
+syn-0554,0,negative,problem question,refund,False
+syn-0555,3,positive,praise,freshness,False
+syn-0556,2,neutral,feature_request,stock,False
+syn-0557,3,positive,praise,freshness,False
+syn-0558,6,neutral,question,address,False
+syn-0559,6,neutral,question,address,False
+syn-0560,5,negative,problem,checkout offers,False
+syn-0561,3,positive,praise,freshness,False
+syn-0562,0,negative,problem question,refund,False
+syn-0563,2,neutral,feature_request,stock,False
+syn-0564,4,unknown,other,,True
+syn-0565,2,neutral,feature_request,stock,False
+syn-0566,1,mixed,problem praise,delivery support,False
+syn-0567,0,negative,problem question,refund,False
+syn-0568,5,negative,problem,checkout offers,False
+syn-0569,5,negative,problem,checkout offers,False
+syn-0570,6,neutral,question,address,False
+syn-0571,1,mixed,problem praise,delivery support,False
+syn-0572,1,mixed,problem praise,delivery support,False
+syn-0573,6,neutral,question,address,False
+syn-0574,2,neutral,feature_request,stock,False
+syn-0575,4,unknown,other,,True
+syn-0576,5,negative,problem,checkout offers,False
+syn-0577,4,unknown,other,,True
+syn-0578,3,positive,praise,freshness,False
+syn-0579,6,neutral,question,address,False
+syn-0580,2,neutral,feature_request,stock,False
+syn-0581,5,negative,problem,checkout offers,False
+syn-0582,3,positive,praise,freshness,False
+syn-0583,5,negative,problem,checkout offers,False
+syn-0584,4,unknown,other,,True
+syn-0585,1,mixed,problem praise,delivery support,False
+syn-0586,5,negative,problem,checkout offers,False
+syn-0587,2,neutral,feature_request,stock,False
+syn-0588,1,mixed,problem praise,delivery support,False
+syn-0589,0,negative,problem question,refund,False
+syn-0590,5,negative,problem,checkout offers,False
+syn-0591,6,neutral,question,address,False
+syn-0592,1,mixed,problem praise,delivery support,False
+syn-0593,6,neutral,question,address,False
+syn-0594,3,positive,praise,freshness,False
+syn-0595,0,negative,problem question,refund,False
+syn-0596,3,positive,praise,freshness,False
+syn-0597,4,unknown,other,,True
+syn-0598,5,negative,problem,checkout offers,False
+syn-0599,5,negative,problem,checkout offers,False
+syn-0600,4,unknown,other,,True
+syn-0601,1,mixed,problem praise,delivery support,False
+syn-0602,3,positive,praise,freshness,False
+syn-0603,1,mixed,problem praise,delivery support,False
+syn-0604,2,neutral,feature_request,stock,False
+syn-0605,1,mixed,problem praise,delivery support,False
+syn-0606,2,neutral,feature_request,stock,False
+syn-0607,0,negative,problem question,refund,False
+syn-0608,1,mixed,problem praise,delivery support,False
+syn-0609,3,positive,praise,freshness,False
+syn-0610,6,neutral,question,address,False
+syn-0611,3,positive,praise,freshness,False
+syn-0612,3,positive,praise,freshness,False
+syn-0613,5,negative,problem,checkout offers,False
+syn-0614,6,neutral,question,address,False
+syn-0615,3,positive,praise,freshness,False
+syn-0616,2,neutral,feature_request,stock,False
+syn-0617,0,negative,problem question,refund,False
+syn-0618,1,mixed,problem praise,delivery support,False
+syn-0619,6,neutral,question,address,False
+syn-0620,4,unknown,other,,True
+syn-0621,2,neutral,feature_request,stock,False
+syn-0622,1,mixed,problem praise,delivery support,False
+syn-0623,2,neutral,feature_request,stock,False
+syn-0624,4,unknown,other,,True
+syn-0625,3,positive,praise,freshness,False
+syn-0626,6,neutral,question,address,False
+syn-0627,3,positive,praise,freshness,False
+syn-0628,1,mixed,problem praise,delivery support,False
+syn-0629,6,neutral,question,address,False
+syn-0630,0,negative,problem question,refund,False
+syn-0631,0,negative,problem question,refund,False
+syn-0632,4,unknown,other,,True
+syn-0633,4,unknown,other,,True
+syn-0634,4,unknown,other,,True
+syn-0635,6,neutral,question,address,False
+syn-0636,5,negative,problem,checkout offers,False
+syn-0637,2,neutral,feature_request,stock,False
+syn-0638,6,neutral,question,address,False
+syn-0639,2,neutral,feature_request,stock,False
+syn-0640,2,neutral,feature_request,stock,False
+syn-0641,2,neutral,feature_request,stock,False
+syn-0642,5,negative,problem,checkout offers,False
+syn-0643,2,neutral,feature_request,stock,False
+syn-0644,0,negative,problem question,refund,False
+syn-0645,0,negative,problem question,refund,False
+syn-0646,5,negative,problem,checkout offers,False
+syn-0647,5,negative,problem,checkout offers,False
+syn-0648,3,positive,praise,freshness,False
+syn-0649,4,unknown,other,,True
+syn-0650,3,positive,praise,freshness,False
+syn-0651,2,neutral,feature_request,stock,False
+syn-0652,4,unknown,other,,True
+syn-0653,1,mixed,problem praise,delivery support,False
+syn-0654,6,neutral,question,address,False
+syn-0655,5,negative,problem,checkout offers,False
+syn-0656,1,mixed,problem praise,delivery support,False
+syn-0657,4,unknown,other,,True
+syn-0658,4,unknown,other,,True
+syn-0659,5,negative,problem,checkout offers,False
+syn-0660,4,unknown,other,,True
+syn-0661,3,positive,praise,freshness,False
+syn-0662,0,negative,problem question,refund,False
+syn-0663,3,positive,praise,freshness,False
+syn-0664,1,mixed,problem praise,delivery support,False
+syn-0665,1,mixed,problem praise,delivery support,False
+syn-0666,6,neutral,question,address,False
+syn-0667,2,neutral,feature_request,stock,False
+syn-0668,3,positive,praise,freshness,False
+syn-0669,2,neutral,feature_request,stock,False
+syn-0670,3,positive,praise,freshness,False
+syn-0671,2,neutral,feature_request,stock,False
+syn-0672,4,unknown,other,,True
+syn-0673,4,unknown,other,,True
+syn-0674,1,mixed,problem praise,delivery support,False
+syn-0675,6,neutral,question,address,False
+syn-0676,4,unknown,other,,True
+syn-0677,5,negative,problem,checkout offers,False
+syn-0678,5,negative,problem,checkout offers,False
+syn-0679,3,positive,praise,freshness,False
+syn-0680,0,negative,problem question,refund,False
+syn-0681,6,neutral,question,address,False
+syn-0682,1,mixed,problem praise,delivery support,False
+syn-0683,2,neutral,feature_request,stock,False
+syn-0684,6,neutral,question,address,False
+syn-0685,6,neutral,question,address,False
+syn-0686,0,negative,problem question,refund,False
+syn-0687,4,unknown,other,,True
+syn-0688,1,mixed,problem praise,delivery support,False
+syn-0689,4,unknown,other,,True
+syn-0690,1,mixed,problem praise,delivery support,False
+syn-0691,5,negative,problem,checkout offers,False
+syn-0692,5,negative,problem,checkout offers,False
+syn-0693,1,mixed,problem praise,delivery support,False
+syn-0694,3,positive,praise,freshness,False
+syn-0695,2,neutral,feature_request,stock,False
+syn-0696,1,mixed,problem praise,delivery support,False
+syn-0697,3,positive,praise,freshness,False
+syn-0698,0,negative,problem question,refund,False
+syn-0699,2,neutral,feature_request,stock,False
+syn-0700,3,positive,praise,freshness,False
+syn-0701,2,neutral,feature_request,stock,False
+syn-0702,5,negative,problem,checkout offers,False
+syn-0703,6,neutral,question,address,False
+syn-0704,3,positive,praise,freshness,False
+syn-0705,3,positive,praise,freshness,False
+syn-0706,6,neutral,question,address,False
+syn-0707,5,negative,problem,checkout offers,False
+syn-0708,2,neutral,feature_request,stock,False
+syn-0709,4,unknown,other,,True
+syn-0710,3,positive,praise,freshness,False
+syn-0711,0,negative,problem question,refund,False
+syn-0712,6,neutral,question,address,False
+syn-0713,4,unknown,other,,True
+syn-0714,1,mixed,problem praise,delivery support,False
+syn-0715,1,mixed,problem praise,delivery support,False
+syn-0716,0,negative,problem question,refund,False
+syn-0717,3,positive,praise,freshness,False
+syn-0718,6,neutral,question,address,False
+syn-0719,4,unknown,other,,True
+syn-0720,3,positive,praise,freshness,False
+syn-0721,2,neutral,feature_request,stock,False
+syn-0722,6,neutral,question,address,False
+syn-0723,2,neutral,feature_request,stock,False
+syn-0724,4,unknown,other,,True
+syn-0725,2,neutral,feature_request,stock,False
+syn-0726,5,negative,problem,checkout offers,False
+syn-0727,1,mixed,problem praise,delivery support,False
+syn-0728,4,unknown,other,,True
+syn-0729,1,mixed,problem praise,delivery support,False
+syn-0730,4,unknown,other,,True
+syn-0731,0,negative,problem question,refund,False
+syn-0732,5,negative,problem,checkout offers,False
+syn-0733,6,neutral,question,address,False
+syn-0734,1,mixed,problem praise,delivery support,False
+syn-0735,6,neutral,question,address,False
+syn-0736,3,positive,praise,freshness,False
+syn-0737,6,neutral,question,address,False
+syn-0738,5,negative,problem,checkout offers,False
+syn-0739,1,mixed,problem praise,delivery support,False
+syn-0740,0,negative,problem question,refund,False
+syn-0741,4,unknown,other,,True
+syn-0742,0,negative,problem question,refund,False
+syn-0743,6,neutral,question,address,False
+syn-0744,1,mixed,problem praise,delivery support,False
+syn-0745,4,unknown,other,,True
+syn-0746,3,positive,praise,freshness,False
+syn-0747,2,neutral,feature_request,stock,False
+syn-0748,6,neutral,question,address,False
+syn-0749,5,negative,problem,checkout offers,False
+syn-0750,1,mixed,problem praise,delivery support,False
+syn-0751,3,positive,praise,freshness,False
+syn-0752,6,neutral,question,address,False
+syn-0753,3,positive,praise,freshness,False
+syn-0754,6,neutral,question,address,False
+syn-0755,5,negative,problem,checkout offers,False
+syn-0756,2,neutral,feature_request,stock,False
+syn-0757,2,neutral,feature_request,stock,False
+syn-0758,1,mixed,problem praise,delivery support,False
+syn-0759,0,negative,problem question,refund,False
+syn-0760,5,negative,problem,checkout offers,False
+syn-0761,0,negative,problem question,refund,False
+syn-0762,0,negative,problem question,refund,False
+syn-0763,2,neutral,feature_request,stock,False
+syn-0764,2,neutral,feature_request,stock,False
+syn-0765,6,neutral,question,address,False
+syn-0766,5,negative,problem,checkout offers,False
+syn-0767,6,neutral,question,address,False
+syn-0768,3,positive,praise,freshness,False
+syn-0769,5,negative,problem,checkout offers,False
+syn-0770,1,mixed,problem praise,delivery support,False
+syn-0771,2,neutral,feature_request,stock,False
+syn-0772,4,unknown,other,,True
+syn-0773,1,mixed,problem praise,delivery support,False
+syn-0774,2,neutral,feature_request,stock,False
+syn-0775,6,neutral,question,address,False
+syn-0776,4,unknown,other,,True
+syn-0777,4,unknown,other,,True
+syn-0778,6,neutral,question,address,False
+syn-0779,4,unknown,other,,True
+syn-0780,3,positive,praise,freshness,False
+syn-0781,4,unknown,other,,True
+syn-0782,3,positive,praise,freshness,False
+syn-0783,4,unknown,other,,True
+syn-0784,5,negative,problem,checkout offers,False
+syn-0785,5,negative,problem,checkout offers,False
+syn-0786,6,neutral,question,address,False
+syn-0787,5,negative,problem,checkout offers,False
+syn-0788,1,mixed,problem praise,delivery support,False
+syn-0789,1,mixed,problem praise,delivery support,False
+syn-0790,2,neutral,feature_request,stock,False
+syn-0791,1,mixed,problem praise,delivery support,False
+syn-0792,5,negative,problem,checkout offers,False
+syn-0793,4,unknown,other,,True
+syn-0794,0,negative,problem question,refund,False
+syn-0795,0,negative,problem question,refund,False
+syn-0796,6,neutral,question,address,False
+syn-0797,1,mixed,problem praise,delivery support,False
+syn-0798,2,neutral,feature_request,stock,False
+syn-0799,5,negative,problem,checkout offers,False
+syn-0800,4,unknown,other,,True
+syn-0801,5,negative,problem,checkout offers,False
+syn-0802,6,neutral,question,address,False
+syn-0803,6,neutral,question,address,False
+syn-0804,3,positive,praise,freshness,False
+syn-0805,2,neutral,feature_request,stock,False
+syn-0806,5,negative,problem,checkout offers,False
+syn-0807,2,neutral,feature_request,stock,False
+syn-0808,5,negative,problem,checkout offers,False
+syn-0809,6,neutral,question,address,False
+syn-0810,1,mixed,problem praise,delivery support,False
+syn-0811,6,neutral,question,address,False
+syn-0812,1,mixed,problem praise,delivery support,False
+syn-0813,4,unknown,other,,True
+syn-0814,6,neutral,question,address,False
+syn-0815,2,neutral,feature_request,stock,False
+syn-0816,0,negative,problem question,refund,False
+syn-0817,0,negative,problem question,refund,False
+syn-0818,1,mixed,problem praise,delivery support,False
+syn-0819,1,mixed,problem praise,delivery support,False
+syn-0820,5,negative,problem,checkout offers,False
+syn-0821,5,negative,problem,checkout offers,False
+syn-0822,1,mixed,problem praise,delivery support,False
+syn-0823,2,neutral,feature_request,stock,False
+syn-0824,2,neutral,feature_request,stock,False
+syn-0825,6,neutral,question,address,False
+syn-0826,0,negative,problem question,refund,False
+syn-0827,1,mixed,problem praise,delivery support,False
+syn-0828,4,unknown,other,,True
+syn-0829,1,mixed,problem praise,delivery support,False
+syn-0830,6,neutral,question,address,False
+syn-0831,0,negative,problem question,refund,False
+syn-0832,3,positive,praise,freshness,False
+syn-0833,5,negative,problem,checkout offers,False
+syn-0834,6,neutral,question,address,False
+syn-0835,4,unknown,other,,True
+syn-0836,3,positive,praise,freshness,False
+syn-0837,3,positive,praise,freshness,False
+syn-0838,6,neutral,question,address,False
+syn-0839,1,mixed,problem praise,delivery support,False
+syn-0840,2,neutral,feature_request,stock,False
+syn-0841,0,negative,problem question,refund,False
+syn-0842,2,neutral,feature_request,stock,False
+syn-0843,5,negative,problem,checkout offers,False
+syn-0844,2,neutral,feature_request,stock,False
+syn-0845,0,negative,problem question,refund,False
+syn-0846,4,unknown,other,,True
+syn-0847,5,negative,problem,checkout offers,False
+syn-0848,5,negative,problem,checkout offers,False
+syn-0849,0,negative,problem question,refund,False
+syn-0850,0,negative,problem question,refund,False
+syn-0851,0,negative,problem question,refund,False
+syn-0852,0,negative,problem question,refund,False
+syn-0853,3,positive,praise,freshness,False
+syn-0854,1,mixed,problem praise,delivery support,False
+syn-0855,6,neutral,question,address,False
+syn-0856,3,positive,praise,freshness,False
+syn-0857,5,negative,problem,checkout offers,False
+syn-0858,0,negative,problem question,refund,False
+syn-0859,0,negative,problem question,refund,False
+syn-0860,3,positive,praise,freshness,False
+syn-0861,3,positive,praise,freshness,False
+syn-0862,6,neutral,question,address,False
+syn-0863,1,mixed,problem praise,delivery support,False
+syn-0864,3,positive,praise,freshness,False
+syn-0865,3,positive,praise,freshness,False
+syn-0866,3,positive,praise,freshness,False
+syn-0867,0,negative,problem question,refund,False
+syn-0868,6,neutral,question,address,False
+syn-0869,4,unknown,other,,True
+syn-0870,1,mixed,problem praise,delivery support,False
+syn-0871,4,unknown,other,,True
+syn-0872,6,neutral,question,address,False
+syn-0873,5,negative,problem,checkout offers,False
+syn-0874,1,mixed,problem praise,delivery support,False
+syn-0875,2,neutral,feature_request,stock,False
+syn-0876,3,positive,praise,freshness,False
+syn-0877,0,negative,problem question,refund,False
+syn-0878,4,unknown,other,,True
+syn-0879,1,mixed,problem praise,delivery support,False
+syn-0880,1,mixed,problem praise,delivery support,False
+syn-0881,0,negative,problem question,refund,False
+syn-0882,0,negative,problem question,refund,False
+syn-0883,3,positive,praise,freshness,False
+syn-0884,3,positive,praise,freshness,False
+syn-0885,5,negative,problem,checkout offers,False
+syn-0886,4,unknown,other,,True
+syn-0887,5,negative,problem,checkout offers,False
+syn-0888,0,negative,problem question,refund,False
+syn-0889,6,neutral,question,address,False
+syn-0890,1,mixed,problem praise,delivery support,False
+syn-0891,0,negative,problem question,refund,False
+syn-0892,2,neutral,feature_request,stock,False
+syn-0893,4,unknown,other,,True
+syn-0894,0,negative,problem question,refund,False
+syn-0895,0,negative,problem question,refund,False
+syn-0896,3,positive,praise,freshness,False
+syn-0897,0,negative,problem question,refund,False
+syn-0898,5,negative,problem,checkout offers,False
+syn-0899,0,negative,problem question,refund,False
+syn-0900,5,negative,problem,checkout offers,False
+syn-0901,5,negative,problem,checkout offers,False
+syn-0902,2,neutral,feature_request,stock,False
+syn-0903,5,negative,problem,checkout offers,False
+syn-0904,4,unknown,other,,True
+syn-0905,3,positive,praise,freshness,False
+syn-0906,4,unknown,other,,True
+syn-0907,2,neutral,feature_request,stock,False
+syn-0908,0,negative,problem question,refund,False
+syn-0909,5,negative,problem,checkout offers,False
+syn-0910,0,negative,problem question,refund,False
+syn-0911,1,mixed,problem praise,delivery support,False
+syn-0912,5,negative,problem,checkout offers,False
+syn-0913,6,neutral,question,address,False
+syn-0914,5,negative,problem,checkout offers,False
+syn-0915,4,unknown,other,,True
+syn-0916,1,mixed,problem praise,delivery support,False
+syn-0917,6,neutral,question,address,False
+syn-0918,6,neutral,question,address,False
+syn-0919,6,neutral,question,address,False
+syn-0920,4,unknown,other,,True
+syn-0921,0,negative,problem question,refund,False
+syn-0922,0,negative,problem question,refund,False
+syn-0923,3,positive,praise,freshness,False
+syn-0924,6,neutral,question,address,False
+syn-0925,6,neutral,question,address,False
+syn-0926,1,mixed,problem praise,delivery support,False
+syn-0927,4,unknown,other,,True
+syn-0928,2,neutral,feature_request,stock,False
+syn-0929,3,positive,praise,freshness,False
+syn-0930,1,mixed,problem praise,delivery support,False
+syn-0931,0,negative,problem question,refund,False
+syn-0932,5,negative,problem,checkout offers,False
+syn-0933,0,negative,problem question,refund,False
+syn-0934,0,negative,problem question,refund,False
+syn-0935,0,negative,problem question,refund,False
+syn-0936,5,negative,problem,checkout offers,False
+syn-0937,5,negative,problem,checkout offers,False
+syn-0938,2,neutral,feature_request,stock,False
+syn-0939,0,negative,problem question,refund,False
+syn-0940,0,negative,problem question,refund,False
+syn-0941,3,positive,praise,freshness,False
+syn-0942,3,positive,praise,freshness,False
+syn-0943,2,neutral,feature_request,stock,False
+syn-0944,5,negative,problem,checkout offers,False
+syn-0945,6,neutral,question,address,False
+syn-0946,2,neutral,feature_request,stock,False
+syn-0947,1,mixed,problem praise,delivery support,False
+syn-0948,5,negative,problem,checkout offers,False
+syn-0949,4,unknown,other,,True
+syn-0950,4,unknown,other,,True
+syn-0951,0,negative,problem question,refund,False
+syn-0952,2,neutral,feature_request,stock,False
+syn-0953,0,negative,problem question,refund,False
+syn-0954,4,unknown,other,,True
+syn-0955,4,unknown,other,,True
+syn-0956,2,neutral,feature_request,stock,False
+syn-0957,5,negative,problem,checkout offers,False
+syn-0958,2,neutral,feature_request,stock,False
+syn-0959,3,positive,praise,freshness,False
+syn-0960,6,neutral,question,address,False
+syn-0961,0,negative,problem question,refund,False
+syn-0962,0,negative,problem question,refund,False
+syn-0963,6,neutral,question,address,False
+syn-0964,4,unknown,other,,True
+syn-0965,2,neutral,feature_request,stock,False
+syn-0966,0,negative,problem question,refund,False
+syn-0967,4,unknown,other,,True
+syn-0968,1,mixed,problem praise,delivery support,False
+syn-0969,4,unknown,other,,True
+syn-0970,5,negative,problem,checkout offers,False
+syn-0971,0,negative,problem question,refund,False
+syn-0972,5,negative,problem,checkout offers,False
+syn-0973,0,negative,problem question,refund,False
+syn-0974,0,negative,problem question,refund,False
+syn-0975,3,positive,praise,freshness,False
+syn-0976,6,neutral,question,address,False
+syn-0977,0,negative,problem question,refund,False
+syn-0978,3,positive,praise,freshness,False
+syn-0979,1,mixed,problem praise,delivery support,False
+syn-0980,0,negative,problem question,refund,False
+syn-0981,3,positive,praise,freshness,False
+syn-0982,0,negative,problem question,refund,False
+syn-0983,6,neutral,question,address,False
+syn-0984,2,neutral,feature_request,stock,False
+syn-0985,4,unknown,other,,True
+syn-0986,4,unknown,other,,True
+syn-0987,3,positive,praise,freshness,False
+syn-0988,2,neutral,feature_request,stock,False
+syn-0989,6,neutral,question,address,False
+syn-0990,0,negative,problem question,refund,False
+syn-0991,4,unknown,other,,True
+syn-0992,5,negative,problem,checkout offers,False
+syn-0993,5,negative,problem,checkout offers,False
+syn-0994,1,mixed,problem praise,delivery support,False
+syn-0995,3,positive,praise,freshness,False
+syn-0996,6,neutral,question,address,False
+syn-0997,5,negative,problem,checkout offers,False
+syn-0998,4,unknown,other,,True
+syn-0999,6,neutral,question,address,False
+syn-1000,2,neutral,feature_request,stock,False
+syn-1001,6,neutral,question,address,False
+syn-1002,5,negative,problem,checkout offers,False
+syn-1003,0,negative,problem question,refund,False
+syn-1004,5,negative,problem,checkout offers,False
+syn-1005,3,positive,praise,freshness,False
+syn-1006,3,positive,praise,freshness,False
+syn-1007,0,negative,problem question,refund,False
+syn-1008,4,unknown,other,,True
+syn-1009,0,negative,problem question,refund,False
+syn-1010,0,negative,problem question,refund,False
+syn-1011,1,mixed,problem praise,delivery support,False
+syn-1012,4,unknown,other,,True
+syn-1013,0,negative,problem question,refund,False
+syn-1014,2,neutral,feature_request,stock,False
+syn-1015,0,negative,problem question,refund,False
+syn-1016,0,negative,problem question,refund,False
+syn-1017,2,neutral,feature_request,stock,False
+syn-1018,2,neutral,feature_request,stock,False
+syn-1019,1,mixed,problem praise,delivery support,False
+syn-1020,0,negative,problem question,refund,False
+syn-1021,3,positive,praise,freshness,False
+syn-1022,3,positive,praise,freshness,False
+syn-1023,0,negative,problem question,refund,False
+syn-1024,3,positive,praise,freshness,False
+syn-1025,3,positive,praise,freshness,False
+syn-1026,4,unknown,other,,True
+syn-1027,6,neutral,question,address,False
+syn-1028,4,unknown,other,,True
+syn-1029,2,neutral,feature_request,stock,False
+syn-1030,5,negative,problem,checkout offers,False
+syn-1031,5,negative,problem,checkout offers,False
+syn-1032,6,neutral,question,address,False
+syn-1033,2,neutral,feature_request,stock,False
+syn-1034,1,mixed,problem praise,delivery support,False
+syn-1035,2,neutral,feature_request,stock,False
+syn-1036,6,neutral,question,address,False
+syn-1037,0,negative,problem question,refund,False
+syn-1038,5,negative,problem,checkout offers,False
+syn-1039,6,neutral,question,address,False
+syn-1040,3,positive,praise,freshness,False
+syn-1041,6,neutral,question,address,False
+syn-1042,1,mixed,problem praise,delivery support,False
+syn-1043,3,positive,praise,freshness,False
+syn-1044,5,negative,problem,checkout offers,False
+syn-1045,5,negative,problem,checkout offers,False
+syn-1046,5,negative,problem,checkout offers,False
+syn-1047,0,negative,problem question,refund,False
+syn-1048,0,negative,problem question,refund,False
+syn-1049,2,neutral,feature_request,stock,False
+syn-1050,4,unknown,other,,True
+syn-1051,5,negative,problem,checkout offers,False
+syn-1052,0,negative,problem question,refund,False
+syn-1053,0,negative,problem question,refund,False
+syn-1054,0,negative,problem question,refund,False
+syn-1055,6,neutral,question,address,False
+syn-1056,0,negative,problem question,refund,False
+syn-1057,0,negative,problem question,refund,False
+syn-1058,3,positive,praise,freshness,False
+syn-1059,0,negative,problem question,refund,False
+syn-1060,4,unknown,other,,True
+syn-1061,4,unknown,other,,True
+syn-1062,6,neutral,question,address,False
+syn-1063,0,negative,problem question,refund,False
+syn-1064,5,negative,problem,checkout offers,False
+syn-1065,1,mixed,problem praise,delivery support,False
+syn-1066,3,positive,praise,freshness,False
+syn-1067,4,unknown,other,,True
+syn-1068,5,negative,problem,checkout offers,False
+syn-1069,6,neutral,question,address,False
+syn-1070,1,mixed,problem praise,delivery support,False
+syn-1071,0,negative,problem question,refund,False
+syn-1072,6,neutral,question,address,False
+syn-1073,2,neutral,feature_request,stock,False
+syn-1074,3,positive,praise,freshness,False
+syn-1075,4,unknown,other,,True
+syn-1076,4,unknown,other,,True
+syn-1077,1,mixed,problem praise,delivery support,False
+syn-1078,3,positive,praise,freshness,False
+syn-1079,2,neutral,feature_request,stock,False
+syn-1080,6,neutral,question,address,False
+syn-1081,5,negative,problem,checkout offers,False
+syn-1082,3,positive,praise,freshness,False
+syn-1083,1,mixed,problem praise,delivery support,False
+syn-1084,1,mixed,problem praise,delivery support,False
+syn-1085,5,negative,problem,checkout offers,False
+syn-1086,4,unknown,other,,True
+syn-1087,0,negative,problem question,refund,False
+syn-1088,3,positive,praise,freshness,False
+syn-1089,6,neutral,question,address,False
+syn-1090,2,neutral,feature_request,stock,False
+syn-1091,5,negative,problem,checkout offers,False
+syn-1092,0,negative,problem question,refund,False
+syn-1093,3,positive,praise,freshness,False
+syn-1094,0,negative,problem question,refund,False
+syn-1095,0,negative,problem question,refund,False
+syn-1096,0,negative,problem question,refund,False
+syn-1097,0,negative,problem question,refund,False
+syn-1098,0,negative,problem question,refund,False
+syn-1099,4,unknown,other,,True
+syn-1100,0,negative,problem question,refund,False
+syn-1101,4,unknown,other,,True
+syn-1102,3,positive,praise,freshness,False
+syn-1103,2,neutral,feature_request,stock,False
+syn-1104,2,neutral,feature_request,stock,False
+syn-1105,0,negative,problem question,refund,False
+syn-1106,3,positive,praise,freshness,False
+syn-1107,2,neutral,feature_request,stock,False
+syn-1108,5,negative,problem,checkout offers,False
+syn-1109,0,negative,problem question,refund,False
+syn-1110,6,neutral,question,address,False
+syn-1111,3,positive,praise,freshness,False
+syn-1112,6,neutral,question,address,False
+syn-1113,1,mixed,problem praise,delivery support,False
+syn-1114,4,unknown,other,,True
+syn-1115,5,negative,problem,checkout offers,False
+syn-1116,4,unknown,other,,True
+syn-1117,2,neutral,feature_request,stock,False
+syn-1118,1,mixed,problem praise,delivery support,False
+syn-1119,6,neutral,question,address,False
+syn-1120,5,negative,problem,checkout offers,False

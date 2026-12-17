@@ -1,0 +1,28 @@
+{
+  "name": "synthetic_quick_commerce_v1",
+  "kind": "synthetic",
+  "provider": "ProductPulse fixture generator",
+  "license_or_permission": "internal fictional fixture",
+  "source_url": null,
+  "collection_method": "seeded_generator",
+  "collected_at": "2026-12-01T00:00:00Z",
+  "clock": "scenario",
+  "coverage_start": "2026-11-01T00:00:00Z",
+  "coverage_end": "2026-11-28T19:00:00Z",
+  "territory_basis": "scenario_metadata",
+  "allowed_uses": {
+    "analyze": true,
+    "train": true,
+    "external_processing": false,
+    "display": true,
+    "export": true
+  },
+  "retention_days": 90,
+  "contains_personal_data": false,
+  "checksum_sha256": "bd8bb68d3dbab281ea64f9579cb12a4ecc385d3f91ade1cc5ddfe0270743b8a7",
+  "labels_sha256": "ab14eb9db0c63ab92a7d3bec30fb28aa0fe8dfa741c770df8684f732d72dda32",
+  "generator_version": "v1",
+  "seed": 1729,
+  "unique_ids": 1120,
+  "rows": 1131
+}

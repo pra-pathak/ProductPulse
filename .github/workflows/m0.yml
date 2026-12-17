@@ -1,0 +1,23 @@
+name: M0
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.18"
+      - run: cp .env.example .env
+      - run: make setup migrate test seed-demo
+      - run: git diff --exit-code -- data
+      - run: cd apps/web && npx playwright install --with-deps chromium
+      - run: make smoke
+      - if: always()
+        run: docker compose down

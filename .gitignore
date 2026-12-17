@@ -1,0 +1,15 @@
+/ProductPulse_Master_Project_Plan.md
+.env*
+!.env.example
+data/private/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
