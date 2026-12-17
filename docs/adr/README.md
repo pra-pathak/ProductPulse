@@ -1,15 +1,15 @@
 # Architecture decisions · 17 December 2026
-Accepted as design constraints under §§7 and 18. Only the M0 paths below run today.
+Accepted as design constraints under §§7 and 18. The diagram covers the local M1 path.
 
 ```mermaid
 flowchart LR
-    Browser --> Web[Next.js shell]
-    Probe --> API[FastAPI health]
+    Browser --> Web[Next.js local import UI]
+    Probe --> API[FastAPI v1]
     API --> DB[(PostgreSQL 17 + pgvector)]
-    Probe --> Worker[Worker liveness]
+    Probe --> Worker[Import worker]
     Generator --> CSV[Fixture + labels + manifest]
-    Web -. future .-> API
-    Worker -. future leases .-> DB
+    Web --> API
+    Worker --> DB
 ```
 
 | ADR | Context | Alternative | Decision | Consequence |
@@ -23,5 +23,12 @@ flowchart LR
 | 007 | Cost and disclosure require control | Mandatory hosted model | Disable providers by default. Gate future adapters on permissions and budget | Keep evidence search usable offline. No provider keys in browser code. |
 | 008 | Historical decisions must be reproducible while honoring deletion | Mutable live joins or permanent copies | Freeze revision membership, filters, taxonomy and run IDs | Publish only ready snapshots. Invalidate affected results and purge derived content on deletion. |
 
-## Local boundary
-Use host tools for fast reload and Compose for the loopback DB. M0 uses one disposable bootstrap owner. Before private data, replace with scoped API and worker roles and separate migration authority. No tenant routes or upload surface exist. Untrusted text, cross-tenant ID reuse, provider leakage and stale derived copies require the controls and tests in §§8, 11 and 15 before their respective features ship.
+## ADR-009 · M1 local access and queue
+
+The owner has no configured managed identity tenant. A fabricated login or public test account would obscure the boundary. For loopback development the launcher generates a fresh server-to-server bearer credential and maps it to one stable local owner. The local browser proxy requires the expected host, request header and POST origin. Everyone using this local browser surface shares the owner. Standalone API validation can use a pinned RS256 public key with required issuer, audience, subject and expiry. Production sign-in and rotation remain blocked on provider selection.
+
+Migration authority provisions separate API and worker logins. Transaction-local actor and workspace settings scope API queries and database policies. The worker uses a restricted claim function to obtain one tenant and job, then runs scoped batches. The database trusts the worker to set the claimed workspace. This limits accidental cross-workspace queries but does not isolate a compromised worker. API and worker roles have no reason to receive migration credentials. See [handoff](../M1_HANDOFF.md) for limitations.
+
+## ADR-010 · M1 multi-product imports
+
+The bundled CSV contains two products. A strict one-source dataset would require splitting the file and complicate the required single-file reconciliation. M1 binds one registered source to each selected product, freezes the bindings in a workspace dataset and stores each feedback source separately. The same checksum in one workspace reuses the prior job or conflicts on changed mapping. M1 uses redacted JSONB bodies for bounded fictional rows while relationships use relational keys. Before later analytics, migrate searchable fields into typed columns and review the dataset-source relationship against §8.

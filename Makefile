@@ -18,4 +18,4 @@ test:
 	npm --prefix apps/web test
 smoke:
 	npm --prefix apps/web run build
-	npm --prefix apps/web run e2e
+	uv run --locked --env-file .env python infra/dev.py --smoke

@@ -1,12 +1,21 @@
 """Start all three loopback processes. Stop the group if one exits."""
 
 import os
+import secrets
 import subprocess
 import sys
 import time
+from contextlib import ExitStack
 
+smoke = "--smoke" in sys.argv
+stack = ExitStack()
+token = secrets.token_urlsafe(48)
 processes = []
 try:
+    if smoke:
+        from test_database import isolated
+
+        stack.enter_context(isolated())
     for command, directory in [
         ([sys.executable, "-m", "uvicorn", "app.main:app"], "services/api"),
         ([sys.executable, "-m", "worker.runner"], "services/worker"),
@@ -24,14 +33,35 @@ try:
         ),
     ]:
         env = os.environ.copy()
-        if directory == "apps/web":
-            for key in (
-                "DATABASE_URL",
-                "MIGRATION_DATABASE_URL",
-                "POSTGRES_PASSWORD",
-                "LLM_API_KEY",
-            ):
-                env.pop(key, None)
+        for key in (
+            "MIGRATION_DATABASE_URL",
+            "POSTGRES_PASSWORD",
+            "LLM_API_KEY",
+            "PULSE_DEV_TOKEN",
+        ):
+            env.pop(key, None)
+        if directory != "services/worker":
+            env["PULSE_DEV_TOKEN"] = token
+            env.pop("WORKER_DATABASE_URL", None)
+        if directory != "services/api":
+            env.pop("DATABASE_URL", None)
+        if smoke and directory == "apps/web":
+            for _ in range(100):
+                import socket
+
+                with socket.socket() as sock:
+                    if not sock.connect_ex(("127.0.0.1", 8000)):
+                        break
+                time.sleep(0.1)
+            if any(p.poll() is not None for p in processes):
+                raise RuntimeError("API or worker exited")
+            subprocess.run(
+                ["node", "node_modules/@playwright/test/cli.js", "test"],
+                cwd=directory,
+                env=env,
+                check=True,
+            )
+            sys.exit(0)
         processes.append(subprocess.Popen(command, cwd=directory, env=env))
     while all(p.poll() is None for p in processes):
         time.sleep(0.5)
@@ -43,3 +73,5 @@ finally:
         if process.poll() is None:
             process.terminate()
         process.wait()
+
+    stack.close()

@@ -1,28 +1,31 @@
 # ProductPulse
-A local development scaffold for turning feedback into traceable product decisions. **M0 · synthetic only**. The web shell explains the fixture. There is no import, authentication, inference, analytics or hosted demo.
 
-[Master plan](docs/PRODUCTPULSE_MASTER_PLAN.md) · [Checkpoint](docs/checkpoint.md) · [PRD and wireflow](docs/prd.md) · [Architecture decisions](docs/adr/README.md) · [Permission register](docs/data_register.md) · [Label guide](docs/methodology.md)
+**M1 · Local, synthetic-only CSV ingestion.** Create workspaces, register fictional products and sources, preview redacted rows, confirm an import and track the worker. The read-only demo samples the bundled fictional CSV. Analysis, decision tools, production sign-in and hosting remain outside this build.
 
-## Local setup
-Use Node 24.15.0 with npm, uv 0.12.18 (manages CPython 3.12.14), GNU Make and Docker Compose v2 with Linux containers. On Windows use **mingw32-make** in place of make and Copy-Item in place of cp. Run from the repository root. Copy only on first setup. Dependencies and the image require network access initially.
+**New owner or coding agent? Start with [M1 handoff](docs/M1_HANDOFF.md)** for remaining work, a copyable prompt and verification steps.
+
+[Master plan](docs/PRODUCTPULSE_MASTER_PLAN.md) · [Checkpoint](docs/checkpoint.md) · [Product scope](docs/prd.md) · [Architecture](docs/adr/README.md) · [Permissions](docs/data_register.md) · [Label guide](docs/methodology.md) · [Demo](docs/demo_script.md)
+
+## Quick start
+
+Use Node 24.15.0 with npm, uv 0.12.18 (manages CPython 3.12.14), GNU Make and Docker Compose v2 with Linux containers. Use the repository root. On Windows replace make with mingw32-make and cp with Copy-Item. Copy the environment file **only on first setup**. For an existing M0 checkout follow the [upgrade instructions](docs/M1_HANDOFF.md#upgrade-from-m0).
 
 ```sh
 cp .env.example .env
 make setup
 make migrate
 make seed-demo
-make test
 make dev
 ```
 
-Open [the shell](http://127.0.0.1:3000), [API liveness](http://127.0.0.1:8000/health/live), [readiness](http://127.0.0.1:8000/health/ready), [OpenAPI](http://127.0.0.1:8000/docs) and [worker liveness](http://127.0.0.1:8001/health/live). Readiness executes a vector query and returns 503 on failure. Check docker compose ps and repeat make migrate if needed. Stop all foreground processes with Ctrl+C. Run docker compose down to stop Postgres and retain its named volume.
+Open [ProductPulse](http://127.0.0.1:3000) using this exact host. The API exposes [liveness](http://127.0.0.1:8000/health/live), [database readiness](http://127.0.0.1:8000/health/ready) and [OpenAPI](http://127.0.0.1:8000/docs). The [worker](http://127.0.0.1:8001/health/live) reports process liveness. Use Ctrl+C to stop foreground processes. Run docker compose down to stop Postgres while retaining its volume.
 
-Compose runs only the database. POSTGRES_PASSWORD, DATABASE_URL and MIGRATION_DATABASE_URL must agree with the local pulse database on loopback port 55432. The example uses disposable local credentials. Never reuse them outside development. Other example keys document future defaults only. No provider token or weights required. No private inputs in this OneDrive checkout, including ignored paths.
+## Verify
 
-## Reproduce the checkpoint
-Setup installs uv.lock and apps/web/package-lock.json and waits for database health. Migration enables vector idempotently. Seeding rewrites the fictional CSV, separate labels and [manifest](data/manifests/quick_commerce_v1.json) on disk. It never loads the DB. Test runs lint, format, pytest including readiness, TypeScript and Vitest. For Chromium smoke tests stop dev first and run
+Stop the dev processes first. Keep Docker running. Tests create and drop randomly named local test databases. Smoke builds Next.js and starts the API, worker and web server on loopback ports 8000, 8001 and 3100.
 
 ```sh
+make test
 cd apps/web
 npx playwright install chromium
 cd ../..
@@ -30,4 +33,4 @@ make smoke
 git diff --exit-code -- data
 ```
 
-Smoke builds production assets locally and checks two viewport sizes on port 3100. CI repeats the sequence on Ubuntu. The [demo walkthrough](docs/demo_script.md) and [evaluation status](docs/evaluation_report.md) cover only what M0 can demonstrate.
+The local launcher creates an ephemeral credential for one shared development identity. Anyone with access to this local UI can use that identity. Never expose these ports or use real feedback. The example DB passwords are disposable local defaults. Keep secrets, raw files and participant information outside Git. No paid API, provider key or ML model is needed.

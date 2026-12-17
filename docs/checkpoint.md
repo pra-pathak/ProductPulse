@@ -1,5 +1,5 @@
 # M0 checkpoint · 17 December 2026
-**Technical checks passed locally. Participant bookings remain open. M1 has not started.**
+**M0 technical checks passed. Recruitment deferred by the coordinator.**
 
 ## Changelog
 - PP-001 initialized main against the empty supplied remote. Added the original plan, scope, locked development environment, loopback services, web shell and CI workflow.
@@ -10,7 +10,7 @@
 ## Verification and failures
 Windows, Node 24.15.0, Python 3.12.14 and uv 0.12.18. Docker initially offline. Automatic review blocked a command including Desktop startup. After user startup Compose created a fresh healthy database and vector 0.8.1. Repeated extension bootstrap succeeded.
 
-A clean export of staged source with fresh dependency directories and the running local Compose DB passed **mingw32-make setup migrate test seed-demo smoke** after copying .env.example and installing Playwright Chromium. Ruff lint and format, Biome, TypeScript, four pytest tests including actual vector readiness, one Vitest test, production build and two Chromium tests at 360 and 1280 px passed. The fixture test regenerates to a temporary directory and compares bytes, metadata, checksums and injected counts. Hosted Actions has not run.
+A clean export of staged source with fresh dependency directories and the running local Compose DB passed **mingw32-make setup migrate test seed-demo smoke** after copying .env.example and installing Playwright Chromium. Ruff lint and format, Biome, TypeScript, four pytest tests including actual vector readiness, one Vitest test, production build and two Chromium tests at 360 and 1280 px passed. The fixture test regenerates to a temporary directory and compares bytes, metadata, checksums and injected counts. [Hosted Ubuntu CI](https://github.com/pra-pathak/ProductPulse/actions/runs/50048535460) passed for c628bcd, including the clean Compose setup, seed comparison and browser smoke tests.
 
 Initial browser startup lacked build output, then lacked the matching browser revision. Rebuilt and installed Chromium. Fixed Windows wildcard linting with explicit paths and resolved Python lint findings. Switched deprecated TestClient dependency to httpx2. The first dev launch lacked the ASGI attribute. Corrected to app.main:app and probed the launcher on loopback. Web, ready and worker live each returned HTTP 200.
 
@@ -20,5 +20,20 @@ Initial browser startup lacked build output, then lacked the matching browser re
 - JSON carries the §6.2 manifest fields with a fixed scenario clock for reproducibility. External processing is disabled, stricter than the illustrative example. No second authorized corpus available.
 - The original workspace input is ignored locally once copied to the canonical docs path. Preserve the plan's Markdown hard break. No public deployment, hosted CI result, real data or demonstrated quality.
 
-## Next gate · M1 acceptance only
-Confirm discovery participants before closing M0. Review the checkpoint before authorizing M1. M1 must verify schema upgrades and tenant isolation, authenticated workspace/product/source access, attested CSV mapping and redacted preview, explicit commit with reconciled counts and safe errors, duplicate and permission tests, retryable durable jobs, progress UI and working synthetic demo. Reimport must be idempotent.
+## M1 checkpoint · 17 December 2026
+
+**Local synthetic acceptance path verified.** See the [owner handoff](M1_HANDOFF.md) for the reproducible workflow, open decisions and continuation prompt. Recruitment remains deferred. No M2 work was started.
+
+### Changelog
+- PP-005 added versioned migrations, role separation, membership checks, RLS, local development auth and standalone signed token validation.
+- PP-006 added fictional source attestation, configurable CSV mapping, redaction and temporary scoped preview.
+- PP-007 added explicit commit, source-aware identities, revisions, dataset membership, queued work, partial results, retries and safe error CSV.
+- PP-008 added a sample reader, workspace setup, preview and confirmation UI, job progress and an end-to-end browser test.
+
+### Verification and failures
+The initial workspace insert exposed a recursive membership policy. Separate read and insert policies fixed it. An empty tuple from a role existence query caused duplicate role creation on a second database. Selecting a scalar fixed it. The original shell test called a React component directly. Rendering a React element fixed the hook failure. Reformatted the updated test and reran the full suite.
+
+The final local mingw32-make migrate test seed-demo smoke passed with 10 Python tests, one Vitest test and three Chromium tests, lint, format, type checking and production build. Fresh test database migration, an idempotent migration rerun and unchanged seed output were verified. The browser completed 1,131 rows with 1,120 inserted and 11 duplicates. GitHub Actions for M1 remains unverified until push.
+
+### Deviations
+The local demo uses a fixture reader and a single local owner. The signed API option uses a pinned public key. No managed browser login or live provider is configured. The import job ID is also the status handle. Mapping covers multiple products in a single workspace dataset with a source snapshot per product. Feedback bodies use JSONB with validation in Python. Preview and dataset metadata record the inferred date range. The root web page combines workspace selection and imports. This build lacks full REST pagination, product editing, near-duplicate flags, private-data controls and production operations. The handoff lists remaining checks and prerequisites.

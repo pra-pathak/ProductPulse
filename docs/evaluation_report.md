@@ -1,2 +1,3 @@
-# Evaluation status
-M0 checks software contracts only. Run make test and make smoke per the README. See [checkpoint](checkpoint.md) for observed results. Model quality, retrieval, load, cost and usability are unmeasured. No evaluation CLI exists yet. Future comparisons must share frozen splits and report support, uncertainty and errors per §14.
+# Verification scope
+
+M1 measures software behavior on fictional inputs. See the [checkpoint](checkpoint.md) and [handoff](M1_HANDOFF.md). The fixture's duplicate counts test reconciliation. They provide no evidence of model quality or customer behavior. Model, retrieval, cost, load and usability evaluation remain unmeasured. Future comparisons must share frozen splits and report support, uncertainty and errors under §14.

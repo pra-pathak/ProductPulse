@@ -1,5 +1,15 @@
-# Local M0 walkthrough
-1. Run setup, migrate and seed-demo per the README. Inspect the scenario fields and checksums in data/manifests/quick_commerce_v1.json.
-2. Compare syn-0100 in the fictional CSV and label sidecar. Two identical input rows share one label record.
-3. Run make dev. Open the synthetic-only shell and the three probes from the README. A healthy worker indicates liveness only.
-4. Stop with Ctrl+C and run make test. End here. Import, comparison and decision export require later gates.
+# M1 demo · synthetic only
+
+1. Start the [local stack](../README.md). Open http://127.0.0.1:3000 and choose **Explore read-only demo**. The eight reviews are an excerpt from the fictional file.
+2. Download the synthetic CSV. Create a workspace. Leave custom product details blank, check the permission box and register the sample pair. Both products should be selected.
+3. Select quick_commerce_v1.csv, never the labels sidecar. Check the synthetic authorization box. Choose **Preview rows**. Inspect the first 20 valid records. Expect 1,131 valid and zero rejected. No background job exists yet.
+4. Choose **Confirm import of valid rows**. Watch the counts until succeeded. Expect 1,120 inserted, zero updated, 11 duplicates and zero rejected. Preview and confirm the same file again. It should show the original result without inserting more rows.
+5. Optional failure path. In a separate fictional CSV use the following example. Preview should reject row 3. Confirm row 2. The final state is partial. Download the error report and verify it contains only the row number and reason.
+
+```csv
+product,text,rating,external_id
+Demo Grocery A,Delivery was quick,5,example-1
+Demo Grocery B,Box was damaged,8,example-2
+```
+
+Stop here. There is no model inference, topic view or decision export in M1.

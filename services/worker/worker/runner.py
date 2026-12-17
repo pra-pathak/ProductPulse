@@ -1,4 +1,4 @@
-"""M0 process probe only. No queue consumption."""
+"""Import worker and loopback process probe."""
 
 import argparse
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -19,4 +19,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8001)
     with HTTPServer(("127.0.0.1", parser.parse_args().port), Health) as server:
-        server.serve_forever()
+        from threading import Thread
+
+        from worker.job_store import consume
+
+        Thread(target=server.serve_forever, daemon=True).start()
+        consume()

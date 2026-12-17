@@ -6,7 +6,7 @@
     "build": "next build --webpack",
     "dev": "next dev --hostname 127.0.0.1",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "biome check app/page.tsx app/layout.tsx tests playwright.config.ts",
+    "lint": "biome check app/page.tsx app/layout.tsx app/api tests playwright.config.ts",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test"
   },

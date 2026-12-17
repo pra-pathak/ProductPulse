@@ -1,2 +1,32 @@
 @import "tailwindcss";
-body {font-family:system-ui,sans-serif;background:#f7f8fa;color:#182337}
+body{font:16px/1.55 system-ui,sans-serif;background:#f5f7fa;color:#172338}
+main{max-width:1100px;margin:auto;padding:0 24px 64px}
+header,header strong,.check{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #dce2ec}
+header strong{font-size:20px;letter-spacing:-.6px}
+header span{background:#891846;color:white;border-radius:9px;padding:0 8px;font-size:24px}
+b,small,a,summary{color:#891846;font-weight:600;font-size:14px}
+.title{margin:38px 0 28px}
+.title small{letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(30px,4vw,42px);font-weight:650;letter-spacing:-1.5px}
+h2{font-size:21px;font-weight:650;margin-bottom:10px}
+h3{margin-top:20px;font-weight:650}
+p{color:#475569;margin:6px 0 12px;overflow-wrap:anywhere}
+.gridbox{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+section,aside{background:white;border:1px solid #dce2ec;border-radius:14px;padding:24px;margin-bottom:16px;min-width:0}
+form{border-top:1px solid #e3e7ed;margin-top:18px;padding-top:16px}
+label{display:block;font-size:14px;font-weight:550;margin-bottom:14px}
+input:not([type=checkbox]){display:block;border:1px solid #bac4d3;border-radius:7px;width:100%;margin-top:6px;padding:10px}
+input,progress{accent-color:#891846}
+progress,aside button{width:100%}
+button,input::file-selector-button{background:#891846;border:1px solid #891846;border-radius:7px;padding:9px 15px;font-weight:600;font-size:14px;color:white;cursor:pointer;margin:4px 0;overflow-wrap:anywhere}
+input::file-selector-button{margin-right:10px}
+button:hover{filter:brightness(.9)}
+button.secondary{color:#26364c;border-color:#dce2ec;background:#f8fafc}
+button:disabled{opacity:.6;cursor:wait}
+a{text-decoration:underline;text-underline-offset:3px}
+summary{cursor:pointer;margin-bottom:12px}
+.samples{max-height:360px;overflow:auto;margin:16px 0}
+article{padding:12px 0;border-top:1px solid #e3e7ed}
+[role=alert]{padding:12px;background:#ffe9e9;color:#811d28}
+@media(max-width:720px){.gridbox{grid-template-columns:minmax(0,1fr);gap:0}main{padding:0 12px}section,aside{padding:16px}header strong{font-size:16px}header b{font-size:12px}}

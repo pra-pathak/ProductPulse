@@ -1,9 +1,39 @@
 from typing import Literal
 
 from app import db
-from fastapi import FastAPI, Response
+from app.routers.imports import router
+from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from psycopg import Error
+from psycopg.errors import UniqueViolation
 
-app = FastAPI(title="ProductPulse", version="0.0.1")
+app = FastAPI(title="ProductPulse", version="0.1.0")
+app.include_router(router)
+
+
+@app.middleware("http")
+async def limit(request: Request, call_next):
+    if request.url.path.endswith("/imports/preview"):
+        size = request.headers.get("content-length", "")
+        if not size.isdecimal() or int(size) > 20_100_000:
+            return JSONResponse({"detail": "Upload too large or missing length"}, 413)
+    return await call_next(request)
+
+
+@app.exception_handler(RequestValidationError)
+def invalid(request, exc):
+    return JSONResponse({"detail": "Check required fields and formats"}, 422)
+
+
+@app.exception_handler(UniqueViolation)
+def conflict(request, exc):
+    return JSONResponse({"detail": "Already exists"}, 409)
+
+
+@app.exception_handler(Error)
+def unavailable(request, exc):
+    return JSONResponse({"detail": "Database unavailable"}, 503)
 
 
 @app.get("/health/live")
