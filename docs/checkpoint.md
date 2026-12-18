@@ -50,3 +50,23 @@ The local demo uses a fixture reader and a single local owner. The signed API op
 The initial tokenizer 1.0 API lacked enable_truncation. Pinning 0.22.2 restored chunked encoding. The local migration upgraded M1 to m2_retry. Fresh test databases also migrated. The final mingw32-make migrate test seed-demo smoke passed with 14 pytest tests, one Vitest test, three Chromium tests, formatting, lint, type checking and a production build. A separate run with an empty cache passed fixture integration and all three browser checks. The original CSV, sidecar and manifest were unchanged. Model cache checksums passed. Explicit training, dev scoring and test scoring ran locally.
 
 The separate authored corpus substitutes for unavailable human data and held-out generator configurations. Metrics are experimental. No quality target or deployment is claimed. See ADR-011 and ADR-012. No M3 work was started.
+
+## M3 checkpoint / 18 December 2026
+
+**Local synthetic acceptance checks passed.** See [M3 handoff](M3_HANDOFF.md) for setup, exact fixture expectations and remaining work. No M4 development or remote push.
+
+### Changelog
+
+- PP-013 added immutable, tenant-scoped snapshots, stored counts, filtered selections, lineage and current permission checks.
+- PP-014 added overview coverage, sentiment, weekly context and multi-label topic prevalence with evidence links.
+- PP-015 added search, sorting, cursor pagination, shared filters, source and revision evidence and owner corrections.
+- PP-016 added topic examples, cluster neighbors, unknowns, manual topic splits, rename, merge and conflict detection.
+- PP-017 added aligned comparisons, sample exclusions and warnings, Wilson intervals, conservative percentage-point changes, and local-calendar trends with partial and missing weeks.
+
+### Verification and deviations
+
+Docker Desktop was offline at resume. Starting it and waiting for Compose restored the local database. Applied m3 and m3_counts over M2 and tested fresh disposable databases. An interval test exposed floating-point drift at the boundary. Explicit endpoints at zero and full counts resolved it. Fixed React dependency linting, CSS ordering and formatting issues before the final run.
+
+On Windows, mingw32-make migrate test seed-demo smoke passed. Ruff, Biome, TypeScript and production build passed. Results were 17 pytest tests, one Vitest and three Chromium tests. The dedicated parity test passed again with independent weekly PostgreSQL grouping and exact comparison totals. The test verifies original counts after publishing a merge, stale-edit rejection, manual reassignment, renaming, cross-workspace denial and revocation. Browser tests exercise search, reset, comparison to reviews, keyboard dismissal, pagination, trends, topic detail, merge and history at narrow width. Git diff for data was empty after regeneration.
+
+ADR-013 and ADR-014 document the scoped implementation. Publication is synchronous. Query-time rates use the filtered population. Full snapshot counts are persisted. The selector lists up to 100 snapshots. No human data, hosted M3 CI result, load test, deployment or production readiness claim is implied.

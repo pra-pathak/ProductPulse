@@ -1,0 +1,378 @@
+.bench {
+	max-width: 1200px;
+	color: #192638;
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+}
+.bench header b {
+	margin-right: auto;
+}
+.bench nav,
+.rail,
+.heading,
+.filters-row,
+.measure,
+.legend,
+.checks {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+.bench nav {
+	gap: 24px;
+	border-bottom: 1px solid #dce2ec;
+}
+.bench nav a {
+	color: #526079;
+	padding: 15px 0;
+	border-bottom: 3px solid transparent;
+	text-decoration: none;
+}
+.bench nav [aria-current] {
+	border-color: #891846;
+	color: #891846;
+}
+.bench :focus-visible {
+	outline: 3px solid #245bae;
+	outline-offset: 3px;
+}
+.heading,
+.rail {
+	justify-content: space-between;
+}
+.heading {
+	margin: 26px 0 20px;
+}
+.heading small {
+	letter-spacing: 1.3px;
+	font-size: 12px;
+}
+.bench .filters {
+	margin: 0 0 18px;
+	padding: 16px 20px;
+	background: white;
+	border: 1px solid #dce2ec;
+	border-radius: 12px;
+}
+.filters-row {
+	align-items: end;
+	gap: 14px;
+}
+.bench label {
+	margin: 0;
+	color: #48576d;
+	font-size: 13px;
+}
+.bench select,
+.bench input:not([type="checkbox"]),
+.products summary {
+	display: block;
+	border: 1px solid #c7cfdb;
+	border-radius: 7px;
+	background: #fff;
+	color: #23344b;
+	padding: 8px 10px;
+	font: inherit;
+	min-height: 39px;
+	margin: 4px 0 0;
+	max-width: 100%;
+}
+.bench select {
+	min-width: 126px;
+}
+.bench .filters button {
+	margin: 0;
+}
+.bench .plain {
+	background: transparent;
+	border: none;
+	color: #891846;
+	padding: 8px 0;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.products {
+	position: relative;
+}
+.products summary {
+	font-size: 14px;
+}
+.products summary::after {
+	content: " ▾";
+}
+.products > div {
+	position: absolute;
+	top: 100%;
+	width: 240px;
+	background: white;
+	padding: 18px;
+	box-shadow: 0 7px 24px #12223c26;
+	border: 1px solid #dce2ec;
+	border-radius: 8px;
+	z-index: 2;
+}
+.products label {
+	padding: 6px 0;
+}
+.bench footer details > summary {
+	margin-top: 16px;
+}
+.bench .advanced summary {
+	margin: 14px 0 0;
+}
+.advanced .filters-row {
+	padding: 14px 0 4px;
+}
+.advanced label {
+	text-transform: capitalize;
+}
+.kpis {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 16px;
+}
+.kpis > * {
+	padding: 20px;
+	background: #fff;
+	border: 1px solid #dce2ec;
+	border-radius: 12px;
+	color: #4c5b72;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+}
+.kpis a:hover {
+	border-color: #891846;
+}
+.kpis strong {
+	display: block;
+	font-size: 32px;
+	color: #192638;
+	letter-spacing: -1px;
+}
+.kpis small,
+.bench th small,
+.bench td small {
+	display: block;
+	font-size: 13px;
+	font-weight: 400;
+	color: #56657b;
+}
+.bench th small {
+	max-width: 230px;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.bench section {
+	padding: 22px;
+}
+.bench section p,
+.bench footer {
+	font-size: 14px;
+}
+.bench .scroll {
+	overflow-x: auto;
+}
+.bench table {
+	border-collapse: collapse;
+	width: 100%;
+	white-space: nowrap;
+	text-align: left;
+	font-size: 14px;
+}
+.bench td,
+.bench th {
+	border-bottom: 1px solid #e4e9ef;
+	padding: 14px 16px;
+}
+.bench thead th {
+	background: #f4f6f9;
+	color: #42506a;
+	font-size: 13px;
+	vertical-align: top;
+}
+.bench tbody tr:hover {
+	background: #faf7f9;
+}
+.bench .legend > a {
+	color: #34435a;
+	text-transform: capitalize;
+	text-decoration: none;
+}
+.bench .scroll table a {
+	text-decoration: none;
+}
+.bench .scroll table a:hover {
+	text-decoration: underline;
+}
+.measure {
+	flex-wrap: nowrap;
+	gap: 10px;
+}
+.meter {
+	height: 9px;
+	width: 125px;
+	background: #f0e8ed;
+	border-radius: 4px;
+	overflow: hidden;
+}
+.meter i {
+	display: block;
+	height: 100%;
+	background: #891846;
+}
+.spectrum {
+	display: flex;
+	overflow: hidden;
+	border-radius: 5px;
+	height: 20px;
+	gap: 2px;
+	margin: 16px 0;
+}
+.legend {
+	gap: 18px;
+}
+
+.legend i {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	margin-right: 7px;
+}
+.negative {
+	background: #891846;
+}
+.mixed {
+	background: #d28b37;
+}
+.positive {
+	background: #167665;
+}
+.neutral {
+	background: #5375a6;
+}
+.unknown {
+	background: #aeb9c8;
+}
+.notice,
+.bench [role="alert"] {
+	background: #fff4dc;
+	color: #614113;
+	padding: 14px 18px;
+	border-left: 4px solid #c48424;
+}
+.bench footer {
+	padding: 16px 0;
+}
+
+.bench article {
+	padding: 18px 0;
+	font-size: 14px;
+}
+.bench section article p {
+	font-size: 17px;
+	color: #18243c;
+}
+.bench dialog {
+	margin: 0 0 0 auto;
+	max-height: none;
+	height: 100dvh;
+	width: min(520px, 100vw);
+	max-width: 100%;
+	padding: 26px;
+	color: inherit;
+}
+.bench dialog::backdrop {
+	background: #14283e66;
+}
+.bench blockquote {
+	background: #f7f1f5;
+	padding: 18px;
+	font-size: 19px;
+	overflow-wrap: anywhere;
+	margin: 20px 0;
+}
+.checks {
+	margin: 14px 0;
+}
+.bench .checks label {
+	font-size: 14px;
+}
+.bench form:not(.filters) button {
+	margin-top: 14px;
+}
+@media (max-width: 870px) {
+	.kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.bench nav {
+		gap: 14px;
+	}
+	.bench section {
+		padding: 16px;
+	}
+}
+@media (max-width: 520px) {
+	.bench header {
+		flex-wrap: wrap;
+	}
+	.bench nav {
+		gap: 0;
+		justify-content: space-between;
+	}
+	.bench nav a {
+		font-size: 12px;
+	}
+	.kpis > * {
+		padding: 12px;
+	}
+	.kpis strong {
+		font-size: 25px;
+	}
+	.filters-row {
+		gap: 9px;
+	}
+	.bench .filters {
+		padding: 12px;
+	}
+	.bench .filters input[type="date"] {
+		max-width: 137px;
+	}
+	.bench .rail {
+		gap: 8px;
+	}
+}
+
+.weekly-strip {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	gap: 10px;
+	margin: 14px 0;
+}
+.weekly-strip > * {
+	display: grid;
+	gap: 4px;
+	background: #f7f8fb;
+	border-radius: 10px;
+	padding: 12px;
+	text-decoration: none;
+}
+.weekly-strip strong {
+	font-size: 20px;
+	color: #18253c;
+}
+.bench .weekly-strip small {
+	font-size: 12px;
+	color: #475569;
+	font-weight: 500;
+}
+.weekly-strip .meter {
+	width: 100%;
+	height: 6px;
+}
+.bench section .weekly-strip a:hover {
+	background: #f9eef3;
+}

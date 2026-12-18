@@ -1,8 +1,8 @@
 # ProductPulse
 
-**M2 · Local synthetic ingestion and experimental analysis.** Create workspaces, register fictional products and sources, preview redacted rows, confirm an import and track the worker. The read-only demo samples the bundled fictional CSV. New imports receive versioned intent, sentiment, embedding, topic and discovery outputs. The UI shows analysis status. Decision tools, production sign-in and hosting remain outside this build.
+**M3 / Synthetic feedback analytics.** Create workspaces, register fictional products and sources, preview redacted rows, confirm an import and track the worker. The read-only demo samples the bundled fictional CSV. New imports receive versioned intent, sentiment, embedding, topic and discovery outputs. Explore versioned snapshots, review redacted feedback, compare aligned samples and investigate weekly trends. Decision tools, production sign-in and hosting remain outside this build.
 
-**New owner or coding agent? Start with [M2 handoff](docs/M2_HANDOFF.md)** for remaining work, a copyable prompt and verification steps.
+**New owner or coding agent? Start with [M3 handoff](docs/M3_HANDOFF.md)** for remaining work, a copyable prompt and verification steps.
 
 [Master plan](docs/PRODUCTPULSE_MASTER_PLAN.md) · [Checkpoint](docs/checkpoint.md) · [Product scope](docs/prd.md) · [Architecture](docs/adr/README.md) · [Permissions](docs/data_register.md) · [Label guide](docs/methodology.md) · [Demo](docs/demo_script.md)
 
@@ -19,6 +19,10 @@ make dev
 ```
 
 Open [ProductPulse](http://127.0.0.1:3000) using this exact host. The API exposes [liveness](http://127.0.0.1:8000/health/live), [database readiness](http://127.0.0.1:8000/health/ready) and [OpenAPI](http://127.0.0.1:8000/docs). The [worker](http://127.0.0.1:8001/health/live) reports process liveness. Use Ctrl+C to stop foreground processes. Run docker compose down to stop Postgres while retaining its volume.
+
+## Explore the fixture
+
+Follow the [demo](docs/demo_script.md) to import the sample into a fresh workspace. Once analysis is ready, select **Open overview**. The five analysis views share the selected snapshot. Review counts drill down to source rows. Owners can publish new versions through a topic rename, merge or per-review correction. Older versions remain readable.
 
 ## Local ML
 

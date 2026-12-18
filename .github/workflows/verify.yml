@@ -1,4 +1,4 @@
-name: ProductPulse M2
+name: ProductPulse M3
 on: [push, pull_request]
 permissions:
   contents: read

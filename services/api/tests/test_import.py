@@ -234,3 +234,160 @@ def test_missing_model_retry(owner, monkeypatch, tmp_path):
     assert retried["analysis"]["encoder"] == "lexical"
     assert retried["analysis"]["id"] != job["analysis"]["id"]
     assert retried["inserted"] == 1 and not run_next()
+
+
+def test_snapshot_parity_and_edits(owner):
+    client, root, ids = owner
+    jid = submit(owner, FIXTURE.read_bytes())
+    lease = claim()
+    while batch(lease):
+        pass
+    assert run_next()
+
+    def get(path, **params):
+        response = client.get(root + path, params=params)
+        assert response.status_code == 200, response.text[:220]
+        return response.json()
+
+    def post(path, **body):
+        response = client.post(root + path, json=body)
+        assert response.status_code < 300, response.text[:220]
+        return response.json()
+
+    assert get("/jobs/" + jid)["analysis"]["state"] == "ready"
+    sid = get("/snapshots")[0]["id"]
+    initial = get("/overview", snapshot_id=sid)
+    run = initial["snapshot"]["run_id"]
+    assert initial["count"] == 1120 and initial["undated"] > 0
+    by_key = {t["key"]: t for t in initial["topics"]}
+    with psycopg.connect(os.environ["MIGRATION_DATABASE_URL"]) as db:
+        totals = db.execute(
+            "select topic,count(distinct feedback_revision_id) from topic_assignments where model_run_id=%s group by topic",
+            (run,),
+        ).fetchall()
+        for topic, n in totals:
+            assert (
+                by_key[topic]["numerator"] == n and by_key[topic]["denominator"] == 1120
+            )
+        assert by_key["refund"]["numerator"] == 154
+        neg, known = db.execute(
+            "select count(*) filter(where label='negative'),count(*) filter(where label<>'unknown') from predictions where task='sentiment' and model_run_id=%s",
+            (run,),
+        ).fetchone()
+        assert (
+            initial["negative"]["numerator"] == neg
+            and initial["negative"]["denominator"] == known
+        )
+    original_metrics = initial["snapshot"]["metrics"]
+    assert (
+        next(m for m in original_metrics if m["topic"] == "refund")["numerator"] == 154
+    )
+    detail = get("/topics/refund", snapshot_id=sid)
+    assert detail["stats"]["numerator"] == 154 and len(detail["examples"]) >= 2
+    page = get("/feedback", snapshot_id=sid, topic="refund", limit=5)
+    assert page["total"] == 154 and len(page["items"]) == 5
+    other = get(
+        "/feedback",
+        snapshot_id=sid,
+        topic="refund",
+        cursor=page["next_cursor"],
+        limit=5,
+    )
+    assert not {x["feedback_id"] for x in page["items"]} & {
+        x["feedback_id"] for x in other["items"]
+    }
+    assert get("/feedback", snapshot_id=sid, q="zzzzz")["total"] == 0
+    comparison = get("/comparisons", snapshot_id=sid)
+    assert comparison["allowed"]
+    assert [p["eligible"] for p in comparison["products"]] == [486, 478]
+    assert [p["excluded"] for p in comparison["products"]] == [74, 82]
+    for p, n in zip(comparison["products"], [98, 56], strict=True):
+        refund = next(r for r in p["topics"] if r["key"] == "refund")
+        assert refund["numerator"] == n
+        args = {
+            k: comparison[k]
+            for k in ("date_from", "date_to_exclusive", "locale", "channel", "scope")
+        }
+        assert (
+            get(
+                "/feedback",
+                snapshot_id=sid,
+                product_ids=[p["id"]],
+                topic="refund",
+                **args,
+            )["total"]
+            == n
+        )
+        assert (
+            get("/feedback", snapshot_id=sid, product_ids=[p["id"]], **args)["total"]
+            == refund["denominator"]
+        )
+    weekly = get("/trends", snapshot_id=sid, topic="refund")
+    with psycopg.connect(os.environ["MIGRATION_DATABASE_URL"]) as db:
+        bins = db.execute(
+            """select date_trunc('week',(r.body->>'published_at')::timestamptz at time zone 'Asia/Kolkata')::date as week,
+           count(distinct r.id) filter(where t.topic='refund'),count(distinct r.id)
+           from feedback_revisions r join topic_assignments t on t.feedback_revision_id=r.id
+           where t.model_run_id=%s and r.body->>'published_at' is not null group by week order by week""",
+            (run,),
+        ).fetchall()
+    assert [(w["numerator"], w["denominator"]) for w in weekly["weeks"]] == [
+        (n, d) for _, n, d in bins
+    ]
+    assert [w["partial"] for w in weekly["weeks"]] == [True, False, False, False, False]
+    assert sum(w["numerator"] for w in weekly["weeks"]) == 154
+    assert sum(w["denominator"] for w in weekly["weeks"]) == 1120 - initial["undated"]
+    saved = post("/snapshots", snapshot_id=sid, topic="refund")
+    assert get("/overview", snapshot_id=saved["id"])["count"] == 154
+    draft = post("/taxonomy/versions", snapshot_id=sid)["id"]
+    post(
+        "/taxonomy/versions/" + draft + "/merge",
+        keys=["delivery", "support"],
+        name="Fulfilment",
+    )
+    merged = post("/taxonomy/versions/" + draft + "/publish")
+    assert merged["version"] == 2
+    after = get("/topics", snapshot_id=merged["id"])
+    combined = next(t for t in after["topics"] if t["label"] == "Fulfilment")
+    assert combined["numerator"] == by_key["delivery"]["numerator"]
+    assert get("/overview", snapshot_id=sid)["topics"] == initial["topics"]
+    assert (
+        client.post(root + "/taxonomy/versions", json={"snapshot_id": sid}).status_code
+        == 409
+    )
+    row = page["items"][0]
+    changed = post(
+        "/feedback/" + row["feedback_id"] + "/corrections",
+        snapshot_id=merged["id"],
+        expected_revision_id=row["revision_id"],
+        topics=["unknown"],
+    )
+    assert get("/feedback", snapshot_id=changed["id"], topic="refund")["total"] == 153
+    assert get("/snapshots/" + sid)["metrics"] == original_metrics
+    split = post(
+        "/feedback/" + row["feedback_id"] + "/corrections",
+        snapshot_id=changed["id"],
+        expected_revision_id=row["revision_id"],
+        topics=[],
+        new_topic="Refund status",
+    )
+    key = next(k for k, v in split["labels"].items() if v == "Refund status")
+    assert get("/feedback", snapshot_id=split["id"], topic=key)["total"] == 1
+    draft = post("/taxonomy/versions", snapshot_id=split["id"])["id"]
+    post("/taxonomy/versions/" + draft + "/merge", keys=[key], name="Refund progress")
+    renamed = post("/taxonomy/versions/" + draft + "/publish")
+    assert renamed["labels"][key] == "Refund progress"
+    assert get("/feedback", snapshot_id=renamed["id"], topic=key)["total"] == 1
+
+    assert get("/feedback", snapshot_id=sid, topic="refund")["total"] == 154
+    app.dependency_overrides[identity] = uuid4
+    assert (
+        client.get(root + "/overview", params={"snapshot_id": sid}).status_code == 404
+    )
+    app.dependency_overrides.clear()
+    with psycopg.connect(os.environ["MIGRATION_DATABASE_URL"]) as db:
+        db.execute("update sources set permission_manifest='{}' where id=%s", (ids[0],))
+    assert (
+        client.get(root + "/overview", params={"snapshot_id": sid}).status_code == 404
+    )
+    assert get("/snapshots") == []

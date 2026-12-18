@@ -40,3 +40,13 @@ The M0 import fixture repeats seven templates and would overstate performance un
 ## ADR-012 · Immutable analysis inputs
 
 Reading current feedback after an import could select a later revision. Pin the revision on new dataset memberships. Queue a separate model run with the final import commit and publish all outputs in one transaction. Old M1 memberships remain unpinned. Failed runs retain their state and retries use new IDs. Results are normalized by revision and run. The initial topic dictionary is code-versioned and cluster members use run-scoped integer IDs. Editable taxonomy and snapshot lifecycle remain outside M2.
+
+## ADR-013 / Atomic snapshot publication
+
+Cross-product joins over raw multi-label rows can multiply denominators. Use a PostgreSQL trigger when a model run becomes ready to freeze exactly one member per feedback ID. Aggregate predictions and topic labels separately before joining. Preserve the revision link, source row, typed local date and cluster. Materialize topic counts, coverage and negative share at publication. Filters are computed on demand without a shared cache. Saving a selection freezes the matching membership. A transaction fails if member counts disagree or the same identity appears twice. Publication adds database work and storage. Revisit after profiling larger imports.
+
+## ADR-014 / Versioning and comparison boundaries
+
+A version is scoped to a model run over one imported dataset. Mixing independently sampled imports could silently change provenance and duplicate identities. Require a shared run for comparison. A workspace owner may publish a new immutable version from its latest unfiltered parent. Serialize edits and preserve the editor, timestamp and action on the snapshot. Label dictionaries live with the snapshot. A merge deduplicates topic keys per member. A manual correction can introduce a new topic and leaves discovery clusters unchanged. Copying membership makes historical SQL simple at the cost of write amplification. Only metadata and links are copied, never raw review text.
+
+The plan's asynchronous taxonomy reassignment is implemented as a single synchronous transaction at the current synthetic scale. Dates and gaps are descriptive only. Structured filters appear in URLs. Free-text search uses a bounded, in-memory browser key and the launcher suppresses access logs. Shared deployment, cross-dataset pooling, trend alerts and decision workflows remain outside this checkpoint.

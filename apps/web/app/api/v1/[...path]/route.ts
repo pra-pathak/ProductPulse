@@ -26,7 +26,12 @@ async function forward(request: NextRequest) {
 	)
 		return Response.json({ detail: "Upload exceeds 20 MB." }, { status: 413 });
 	try {
-		const result = await fetch(`http://127.0.0.1:8000${path}`, {
+		const params = new URLSearchParams(request.nextUrl.search);
+		params.delete("q");
+		const term = request.headers.get("x-pulse-search");
+		if (term) params.set("q", decodeURIComponent(term));
+		params.delete("search");
+		const result = await fetch(`http://127.0.0.1:8000${path}?${params}`, {
 			method: request.method,
 			headers: {
 				Authorization: `Bearer ${token}`,

@@ -17,7 +17,10 @@ try:
 
         stack.enter_context(isolated())
     for command, directory in [
-        ([sys.executable, "-m", "uvicorn", "app.main:app"], "services/api"),
+        (
+            [sys.executable, "-m", "uvicorn", "app.main:app", "--no-access-log"],
+            "services/api",
+        ),
         ([sys.executable, "-m", "worker.runner"], "services/worker"),
         (
             [

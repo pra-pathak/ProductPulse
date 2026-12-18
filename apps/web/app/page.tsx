@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { call } from "../lib/api/client";
 
 type Entry = { id: string; name: string };
 type Source = {
@@ -41,20 +43,6 @@ type Job = {
 	rejected: number;
 	error_code: string | null;
 };
-
-async function call<T>(path: string, data?: object): Promise<T> {
-	const multipart = data instanceof FormData;
-	const response = await fetch(`/api/v1${path}`, {
-		method: data ? "POST" : "GET",
-		headers: multipart
-			? { "x-pulse": "local" }
-			: { "x-pulse": "local", "content-type": "application/json" },
-		body: multipart ? data : JSON.stringify(data),
-	});
-	if (!response.ok)
-		throw new Error((await response.json()).detail ?? "Request failed");
-	return response.json();
-}
 
 function Samples({
 	rows,
@@ -278,6 +266,9 @@ export default function Home() {
 						{wid && (
 							<>
 								<section>
+									<Link className="workspace-link" href={`/w/${wid}/overview`}>
+										Explore analysis snapshots →
+									</Link>
 									<h2>1. Products and sources</h2>
 									<p>
 										{spaces.find((s) => s.id === wid)?.name} · Internal
@@ -458,6 +449,12 @@ export default function Home() {
 												<h3>Analysis {job.analysis.state}</h3>
 												{job.analysis.state === "ready" && (
 													<p>
+														<Link
+															href={`/w/${wid}/overview?run=${job.analysis.id}`}
+														>
+															Open overview
+														</Link>
+														<br />
 														{job.analysis.processed} processed ·{" "}
 														{job.analysis.unknown_count} without a topic ·{" "}
 														{job.analysis.encoder === "minilm"
