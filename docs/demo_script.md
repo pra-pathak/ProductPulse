@@ -13,3 +13,5 @@ Demo Grocery B,Box was damaged,8,example-2
 ```
 
 After a fresh import, wait for **Analysis ready** and verify the processed count, unknown count and encoder. Import success and analysis readiness are separate. See the [M2 handoff](M2_HANDOFF.md) for recovery. Select **Open overview** to explore the original snapshot. The [M3 walkthrough](M3_HANDOFF.md) covers comparisons, evidence, trends, saving filtered selections and changing topics. Continue with the [M4 walkthrough](M4_HANDOFF.md) to pin evidence, check RICE, download both formats and verify removal in a disposable workspace.
+
+For M5 follow the [copilot and planning walkthrough](M5_HANDOFF.md). Ask for a topic rate and examples, open the citation, change the product scope and verify the result against Overview. Place a reviewed opportunity on the board. Inspect Trends for screening eligibility. Keep simulated detector results separate from imported reviews.

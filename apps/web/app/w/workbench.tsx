@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { call, keepSearch, readSearch } from "../../lib/api/client";
 import Opportunities from "./opportunities";
+import { Copilot, Investigation, Roadmap } from "./planning";
 import { Explorer, Taxonomy } from "./reviews";
 import type { History, Href, PageData, Snapshot } from "./types";
 import { Comparison, Summary, Trends } from "./views";
@@ -15,11 +16,15 @@ const pages = {
 	compare: "Compare",
 	trends: "Trends",
 	opportunities: "Opportunities",
+	copilot: "Copilot",
+	roadmap: "Roadmap",
 	settings: "Settings",
 };
 const endpoints: Record<string, string> = {
 	compare: "comparisons",
 	opportunities: "overview",
+	copilot: "overview",
+	roadmap: "overview",
 };
 const keys = [
 	"product_ids",
@@ -233,6 +238,10 @@ export default function Workbench({
 				if (live) router.replace(`${base}/${view}?${params}`);
 				return;
 			}
+			if (["roadmap", "opportunities"].includes(view)) {
+				for (const key of Array.from(params.keys()))
+					if (key !== "snapshot_id") params.delete(key);
+			}
 			params.delete("revision");
 			params.delete("origin");
 			const response = await call<PageData>(
@@ -257,7 +266,19 @@ export default function Workbench({
 		p.delete("focus");
 		p.delete("origin");
 		p.delete("revision");
-		if (page === "opportunities" || page === "settings") {
+		if (page === "copilot") {
+			for (const k of Array.from(p.keys()))
+				if (
+					![
+						"snapshot_id",
+						"product_ids",
+						"date_from",
+						"date_to_exclusive",
+					].includes(k)
+				)
+					p.delete(k);
+		}
+		if (["opportunities", "settings", "roadmap"].includes(page)) {
 			for (const key of Array.from(p.keys()))
 				if (key !== "snapshot_id") p.delete(key);
 		}
@@ -351,7 +372,11 @@ export default function Workbench({
 							</Link>
 						</p>
 					)}
-					{view === "opportunities" ? (
+					{view === "copilot" ? (
+						<Copilot key={url} {...context} />
+					) : view === "roadmap" ? (
+						<Roadmap key={url} {...context} />
+					) : view === "opportunities" ? (
 						<Opportunities key={url} root={root} s={snap} query={query} />
 					) : (
 						<FilterBar
@@ -377,7 +402,12 @@ export default function Workbench({
 						</>
 					)}
 					{view === "compare" && <Comparison {...context} />}
-					{view === "trends" && <Trends {...context} />}
+					{view === "trends" && (
+						<>
+							<Trends {...context} />
+							<Investigation key={url} {...context} />
+						</>
+					)}
 					{view === "feedback" && <Explorer {...context} />}
 					<footer>
 						{snap.role === "owner" &&

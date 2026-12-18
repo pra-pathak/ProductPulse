@@ -87,3 +87,22 @@ Applied m4 and m4_scope over the local M3 database and ran fresh database tests.
 ADR-015 and ADR-016 cover JSONB decision fields, snapshot-only citations, owner-only export, the manual retention target and purge boundaries. M1 legacy datasets without pinned revisions can block partial deletion. Pre-M4 manifests without explicit display and export require a fresh authorized fictional import for the entire workflow. Deferred discovery interviews, production auth and deployment remain open. No M5 changes or remote push.
 
 **Local M4 synthetic gate passed.** The final mingw32-make migrate test seed-demo smoke run passed Ruff, formatting, 19 pytest cases, Biome, TypeScript, one Vitest case, the production build and three Chromium tests. Verified unchanged data and master plan with git diff --exit-code -- data docs/PRODUCTPULSE_MASTER_PLAN.md. Tests include stale versions, invalid numbers, viewer restrictions, cross-workspace denial, source revocation, overlapping imports, audit receipts, workspace removal, two downloaded file contents and a removed snapshot. Hosted CI remains unverified.
+
+## M5 checkpoint / 18 December 2026
+
+**Local synthetic gate passed.** Started after the M4 local technical gate. The [M5 handoff](M5_HANDOFF.md) contains commands, a walkthrough and a prompt for the next agent. Hosted CI and human evaluation are outstanding. No M6 work or push.
+
+### Changelog
+
+- PP-022 added scoped BM25 and exact MiniLM vector search, reciprocal rank fusion, duplicate removal and a 50-query known-item benchmark.
+- PP-023 added a deterministic evidence copilot with product and date scope, typed metric references, redacted quote validation, drilldowns and abstention. External generation is disabled.
+- PP-024 added explicit owner placement of reviewed opportunities, review dates, hypotheses, outcomes, success metrics, stale-write protection and history.
+- PP-025 added a four-week baseline, weekly candidate screening, owner confirmations and dismissals, and synthetic simulations.
+
+### Verification and deviations
+
+On Windows, mingw32-make migrate test seed-demo smoke passed with 23 Python tests, one Vitest case and three Chromium tests. Ruff, Biome, TypeScript and the production build passed. Checked fresh databases and the upgrade from m4_scope. A second smoke run verified that unsupported URL filters cannot silently broaden the answer scope. The targeted test_copilot_and_alerts also passed with PULSE_ENCODER=lexical. Seed regeneration and git diff --exit-code -- data docs/PRODUCTPULSE_MASTER_PLAN.md showed no changes.
+
+Ran mingw32-make evaluate-retrieval evaluate-signals with identical result hashes on rerun. Hybrid Recall@10 was 50/50 versus 49/50 for BM25, with lower reciprocal rank. Citation, numeric and unsupported-route checks passed 15 fixed cases. The detector missed 14 spikes and flagged 12 null windows among 200 of each. See [evaluation details](evaluation_report.md). Resolved an initial encoder file path lookup and Ruff findings during implementation.
+
+ADR-017 and ADR-018 describe the local-only design, ephemeral question history, derived metric IDs, event-based board, collector proxy and lack of an external provider. Independent annotations, human review, hosted testing, large-scale performance and previous operational limitations remain open.

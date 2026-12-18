@@ -135,6 +135,37 @@ test("read-only fixture and confirmed local import", async ({ page }) => {
 		])
 			expect(content).toContain(token);
 	}
+	await page.getByRole("link", { name: "Roadmap", exact: true }).click();
+	await page.getByRole("combobox", { name: "Move to" }).selectOption("Next");
+	await page.getByLabel("Review date").fill("2027-03-02");
+	await page.getByLabel("Hypothesis").fill("May reduce repeat questions");
+	await page.getByRole("button", { name: "Save placement" }).click();
+	await expect(page.getByRole("heading", { name: "Next · 1" })).toBeVisible();
+	await page.getByRole("link", { name: "Copilot", exact: true }).click();
+	await page.getByRole("button", { name: "Refund rate and examples" }).click();
+	const answer = page.getByRole("region", { name: "Answer" });
+	await expect(answer).toContainText("154 / 1120");
+	await answer
+		.getByRole("button", { name: /Open revision/ })
+		.first()
+		.click();
+	await expect(answer).toContainText("CSV row");
+	await page.getByLabel("Question", { exact: true }).fill("How many orders?");
+	await page.getByRole("button", { name: "Ask", exact: true }).click();
+	await expect(answer).toContainText("Insufficient evidence");
+	await page.getByRole("link", { name: "Trends", exact: true }).click();
+	await expect(page.getByText(/No eligible increase/)).toBeVisible();
+	await page.getByRole("link", { name: "Copilot", exact: true }).click();
+	await page.getByLabel("Demo Grocery A", { exact: true }).check();
+	await page.getByRole("button", { name: "Apply scope" }).click();
+	await expect(page).toHaveURL(/product_ids=/);
+	await page.getByRole("button", { name: "Refund rate and examples" }).click();
+	await expect(answer).toContainText("98 /");
+	await page.goto(`${page.url()}&rating=1`);
+	await expect(page.getByText(/Unsupported question scope/)).toBeVisible();
+	await expect(
+		page.getByRole("button", { name: "Ask", exact: true }),
+	).toHaveCount(0);
 	await page.getByRole("link", { name: "Settings", exact: true }).click();
 	await page.getByLabel("Deletion scope").selectOption({ index: 1 });
 	await page

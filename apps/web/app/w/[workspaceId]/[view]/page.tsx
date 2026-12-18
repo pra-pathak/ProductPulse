@@ -18,6 +18,8 @@ export default async function Page({
 			"compare",
 			"trends",
 			"opportunities",
+			"copilot",
+			"roadmap",
 			"settings",
 		].includes(view)
 	)

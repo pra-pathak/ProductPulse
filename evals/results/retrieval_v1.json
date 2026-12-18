@@ -1,0 +1,25 @@
+{
+  "dataset": "annotations_v1",
+  "query_set": "retrieval_v1",
+  "encoder": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "config": "bm25-vector-rrf-v1",
+  "run_id": "213ffb16b3d450d46d9636ce9b0f12ed99f7ef4d81097eb447e61b8ed299da05",
+  "n": 50,
+  "uncertainty": "Authored known-item queries reuse targets and training documents. No independent human relevance judgments or population inference.",
+  "bm25": {
+    "recall_at_5": 0.98,
+    "recall_at_10": 0.98,
+    "mrr_at_10": 0.96,
+    "ndcg_at_10": 0.9652371901428584,
+    "missed_query_numbers": [
+      36
+    ]
+  },
+  "hybrid": {
+    "recall_at_5": 1.0,
+    "recall_at_10": 1.0,
+    "mrr_at_10": 0.9466666666666668,
+    "ndcg_at_10": 0.9604743802857166,
+    "missed_query_numbers": []
+  }
+}

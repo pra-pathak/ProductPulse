@@ -1,7 +1,7 @@
 from typing import Literal
 
 from app import db
-from app.routers import analytics, decisions, taxonomy
+from app.routers import analytics, copilot, decisions, planning, taxonomy
 from app.routers.imports import router
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -9,11 +9,13 @@ from fastapi.responses import JSONResponse
 from psycopg import Error
 from psycopg.errors import UniqueViolation
 
-app = FastAPI(title="ProductPulse", version="0.4.0")
+app = FastAPI(title="ProductPulse", version="0.5.0")
 app.include_router(router)
 app.include_router(analytics.router)
 app.include_router(taxonomy.router)
 app.include_router(decisions.router)
+app.include_router(copilot.router)
+app.include_router(planning.router)
 
 
 @app.middleware("http")

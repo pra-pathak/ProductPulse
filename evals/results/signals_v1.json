@@ -1,0 +1,28 @@
+{
+  "run_id": "median-mad-4-v1-synthetic-v1-seed505",
+  "n_per_group": 200,
+  "config": "Five weeks of 70 observations, p=.10, +.18 final week for spikes. Separate strong spikes with 35 per week or missing week 3.",
+  "null_alerts": 12,
+  "false_alarm_rate": 0.06,
+  "spikes_detected": 186,
+  "precision": 0.9393939393939394,
+  "recall": 0.93,
+  "low_volume_alerts": 0,
+  "missing_week_alerts": 0,
+  "first_eligible_week_detections": 186,
+  "false_positive_examples": [
+    22,
+    44,
+    54,
+    56,
+    80
+  ],
+  "missed_spike_examples": [
+    6,
+    22,
+    38,
+    55,
+    63
+  ],
+  "uncertainty": "Single seeded simulation. Precision depends on the simulated 50% spike mix. No field labels or multiple-testing adjustment."
+}

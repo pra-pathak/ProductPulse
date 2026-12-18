@@ -1,0 +1,22 @@
+{
+  "run_id": "contract-v1",
+  "dataset": "fictional invariants v1",
+  "uncertainty": "Fixed unit cases only. Quote containment cannot establish human support. API and tenant checks run separately.",
+  "checks": {
+    "citation_contract": {
+      "passed": 7,
+      "n": 7,
+      "failed_indices": []
+    },
+    "numeric_integrity": {
+      "passed": 2,
+      "n": 2,
+      "failed_indices": []
+    },
+    "unsupported_routes": {
+      "passed": 6,
+      "n": 6,
+      "failed_indices": []
+    }
+  }
+}

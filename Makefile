@@ -29,3 +29,9 @@ evaluate:
 	uv run --locked python -m ml.scripts.evaluate --split dev
 evaluate-test:
 	uv run --locked python -m ml.scripts.evaluate --split test
+
+.PHONY: evaluate-retrieval evaluate-signals
+evaluate-retrieval:
+	uv run --locked --env-file .env python evals/scripts/retrieval.py
+evaluate-signals:
+	uv run --locked python evals/scripts/signals.py
