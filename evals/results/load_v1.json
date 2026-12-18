@@ -1,0 +1,115 @@
+{
+  "run_id": "5139923d34424f218d972fd82afe92f1",
+  "system": "Windows",
+  "cpu": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "threads": 16,
+  "memory_GiB": 15.3,
+  "dataset": "quick_commerce_v1 cycled with unique IDs",
+  "provider_calls": 0,
+  "uncertainty": "One run per size. First read per route, warm DB pages possible. Four concurrent requests with one identity. Repeated texts. Polling samples summed process-tree RSS (shared pages can be counted twice).",
+  "runs": [
+    {
+      "rows": 1000,
+      "encoder": "minilm",
+      "preview_to_ready_s": 9.69,
+      "reviews_per_second": 103.17,
+      "sampled_worker_peak_MiB": 543.2,
+      "first_read": {
+        "n": 5,
+        "p50_ms": 51.64,
+        "p95_ms": 76.88
+      },
+      "warm": {
+        "overview": {
+          "n": 12,
+          "p50_ms": 50.07,
+          "p95_ms": 108.57
+        },
+        "feedback": {
+          "n": 12,
+          "p50_ms": 56.06,
+          "p95_ms": 106.89
+        },
+        "comparisons": {
+          "n": 12,
+          "p50_ms": 65.63,
+          "p95_ms": 93.85
+        },
+        "trends": {
+          "n": 12,
+          "p50_ms": 58.55,
+          "p95_ms": 123.77
+        },
+        "opportunities": {
+          "n": 12,
+          "p50_ms": 33.36,
+          "p95_ms": 40.3
+        }
+      },
+      "four_clients": {
+        "n": 40,
+        "p50_ms": 68.95,
+        "p95_ms": 134.47
+      },
+      "concurrent_rps": 50.56,
+      "backup": {
+        "dump_seconds": 0.591,
+        "restore_seconds": 0.954,
+        "bytes": 1527946,
+        "verified_counts": {
+          "datasets": 1,
+          "feedback_revisions": 1000,
+          "embeddings": 1000,
+          "predictions": 2140,
+          "snapshot_members": 1000,
+          "metric_results": 11
+        }
+      }
+    },
+    {
+      "rows": 10000,
+      "encoder": "minilm",
+      "preview_to_ready_s": 70.63,
+      "reviews_per_second": 141.59,
+      "sampled_worker_peak_MiB": 564.2,
+      "first_read": {
+        "n": 5,
+        "p50_ms": 233.38,
+        "p95_ms": 289.75
+      },
+      "warm": {
+        "overview": {
+          "n": 12,
+          "p50_ms": 258.6,
+          "p95_ms": 283.17
+        },
+        "feedback": {
+          "n": 12,
+          "p50_ms": 198.05,
+          "p95_ms": 275.38
+        },
+        "comparisons": {
+          "n": 12,
+          "p50_ms": 246.46,
+          "p95_ms": 293.93
+        },
+        "trends": {
+          "n": 12,
+          "p50_ms": 214.3,
+          "p95_ms": 279.13
+        },
+        "opportunities": {
+          "n": 12,
+          "p50_ms": 33.9,
+          "p95_ms": 72.81
+        }
+      },
+      "four_clients": {
+        "n": 40,
+        "p50_ms": 525.4,
+        "p95_ms": 709.73
+      },
+      "concurrent_rps": 7.9
+    }
+  ]
+}

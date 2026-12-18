@@ -1,3 +1,6 @@
+import json
+import logging
+from time import perf_counter
 from typing import Literal
 
 from app import db
@@ -9,7 +12,7 @@ from fastapi.responses import JSONResponse
 from psycopg import Error
 from psycopg.errors import UniqueViolation
 
-app = FastAPI(title="ProductPulse", version="0.5.0")
+app = FastAPI(title="ProductPulse", version="0.6.0")
 app.include_router(router)
 app.include_router(analytics.router)
 app.include_router(taxonomy.router)
@@ -24,7 +27,26 @@ async def limit(request: Request, call_next):
         size = request.headers.get("content-length", "")
         if not size.isdecimal() or int(size) > 20_100_000:
             return JSONResponse({"detail": "Upload too large or missing length"}, 413)
-    return await call_next(request)
+    start = perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+    finally:
+        route = request.scope.get("route")
+        logging.getLogger("uvicorn.error").info(
+            json.dumps(
+                {
+                    "event": "api",
+                    "route": getattr(route, "path", "unmatched"),
+                    "status": status,
+                    "elapsed_ms": round(1000 * (perf_counter() - start), 2),
+                }
+            )
+        )
 
 
 @app.exception_handler(RequestValidationError)

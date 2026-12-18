@@ -7,7 +7,19 @@ import sys
 import time
 from contextlib import ExitStack
 
-smoke = "--smoke" in sys.argv
+release = "--release" in sys.argv
+if release:
+    from urllib.parse import urlsplit
+
+    for key in ("DATABASE_URL", "WORKER_DATABASE_URL"):
+        connection = urlsplit(os.environ[key])
+        if connection.hostname not in ("localhost", "127.0.0.1"):
+            raise SystemExit("Release requires local database settings")
+        os.environ[key] = connection._replace(
+            netloc=connection.netloc.rsplit("@", 1)[0] + "@127.0.0.1:5432"
+        ).geturl()
+record = "--record" in sys.argv
+smoke = "--smoke" in sys.argv or record
 stack = ExitStack()
 token = secrets.token_urlsafe(48)
 processes = []
@@ -26,9 +38,9 @@ try:
             [
                 "node",
                 "node_modules/next/dist/bin/next",
-                "dev",
+                "start" if release else "dev",
                 "--hostname",
-                "127.0.0.1",
+                "0.0.0.0" if release else "127.0.0.1",
                 "--port",
                 "3000",
             ],
@@ -48,6 +60,8 @@ try:
             env.pop("WORKER_DATABASE_URL", None)
         if directory != "services/api":
             env.pop("DATABASE_URL", None)
+        env.pop("PULSE_COMPOSE_SMOKE", None)
+        env["PULSE_RECORD"] = "1" if record else "0"
         if smoke and directory == "apps/web":
             for _ in range(100):
                 import socket

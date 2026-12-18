@@ -1,12 +1,25 @@
 # ProductPulse
 
-**M5 / Local evidence search and planning.** Create workspaces, register fictional products and sources, preview redacted rows, confirm an import and track the worker. The read-only demo samples the bundled fictional CSV. New imports receive versioned intent, sentiment, embedding, topic and discovery outputs. Explore versioned snapshots, review redacted feedback, compare aligned samples and investigate weekly trends. Create decision briefs from a snapshot, pin reviews and metrics, score human estimates, export permitted briefs and delete data from Settings. Ask scoped questions in Copilot, place reviewed briefs on the Roadmap and review experimental weekly signals in Trends. Generation is disabled. Production sign-in and hosting remain outside this build.
+**M6 / Local synthetic release.** Create workspaces, register fictional products and sources, preview redacted rows, confirm an import and track the worker. The read-only demo samples the bundled fictional CSV. New imports receive versioned intent, sentiment, embedding, topic and discovery outputs. Explore versioned snapshots, review redacted feedback, compare aligned samples and investigate weekly trends. Create decision briefs from a snapshot, pin reviews and metrics, score human estimates, export permitted briefs and delete data from Settings. Ask scoped questions in Copilot, place reviewed briefs on the Roadmap and review experimental weekly signals in Trends. Generation is disabled. Production sign-in and hosting remain outside this build.
 
-**New owner or coding agent? Start with [M5 handoff](docs/M5_HANDOFF.md)** for remaining work, a copyable prompt and verification steps.
+**New owner or coding agent? Start with [M6 handoff](docs/M6_HANDOFF.md)** for remaining work, a copyable prompt and verification steps.
 
 [Master plan](docs/PRODUCTPULSE_MASTER_PLAN.md) · [Checkpoint](docs/checkpoint.md) · [Product scope](docs/prd.md) · [Architecture](docs/adr/README.md) · [Permissions](docs/data_register.md) · [Label guide](docs/methodology.md) · [Demo](docs/demo_script.md)
 
-## Quick start
+## Container demo
+
+[Watch the captioned walkthrough](docs/media/ProductPulse.mp4) · [Portfolio case study](docs/portfolio.md) · [Technical checks](docs/release.md) · [Pending usability study](docs/validation.md)
+
+Use Docker Desktop with Linux containers. Copy .env.example to .env once on a fresh checkout. Keep the existing file on upgrades.
+
+```sh
+docker compose -f compose.release.yaml build migrate
+docker compose -f compose.release.yaml up -d --wait
+```
+
+Open [the local demo](http://127.0.0.1:3000). This separate project uses the offline lexical fallback. Use fictional feedback only. Stop it with **docker compose -f compose.release.yaml down** before using the development server.
+
+## Development quick start
 
 Use Node 24.15.0 with npm, uv 0.12.18 (manages CPython 3.12.14), GNU Make and Docker Compose v2 with Linux containers. Use the repository root. On Windows replace make with mingw32-make and cp with Copy-Item. Copy the environment file **only on first setup**. For an existing M0 checkout follow the [upgrade instructions](docs/M1_HANDOFF.md#upgrade-from-m0).
 

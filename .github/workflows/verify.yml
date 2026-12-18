@@ -1,4 +1,4 @@
-name: ProductPulse M5
+name: ProductPulse M6
 on: [push, pull_request]
 permissions:
   contents: read
@@ -19,5 +19,7 @@ jobs:
       - run: git diff --exit-code -- data
       - run: cd apps/web && npx playwright install --with-deps chromium
       - run: make smoke
+      - run: make audit
+      - run: docker compose -f compose.release.yaml config -q
       - if: always()
         run: docker compose down

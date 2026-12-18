@@ -106,3 +106,22 @@ On Windows, mingw32-make migrate test seed-demo smoke passed with 23 Python test
 Ran mingw32-make evaluate-retrieval evaluate-signals with identical result hashes on rerun. Hybrid Recall@10 was 50/50 versus 49/50 for BM25, with lower reciprocal rank. Citation, numeric and unsupported-route checks passed 15 fixed cases. The detector missed 14 spikes and flagged 12 null windows among 200 of each. See [evaluation details](evaluation_report.md). Resolved an initial encoder file path lookup and Ruff findings during implementation.
 
 ADR-017 and ADR-018 describe the local-only design, ephemeral question history, derived metric IDs, event-based board, collector proxy and lack of an external provider. Independent annotations, human review, hosted testing, large-scale performance and previous operational limitations remain open.
+
+## M6 checkpoint / 18 December 2026
+
+**Engineering verification passed locally. PP-027 remains open with the owner.** See the [M6 handoff](M6_HANDOFF.md), [release report](release.md), [case study](portfolio.md) and [validation protocol](validation.md). This is the final planned milestone. No public deployment, push or hosted CI claim.
+
+### Changelog
+
+- PP-026 added a local load and restore probe, queue checks, safe route telemetry, response headers, browser origin tests, dependency audit and tracked-file secret scan.
+- PP-027 prepared two matched tasks, consent guidance, scoring key and counterbalanced order. The coordinator explicitly assigned five human sessions to the owner. No confirmed discovery interviews, human times, task success rates or research claims.
+- PP-028 added an isolated local Compose release with a production web build, API, worker, migration and pgvector. ADR-019 records the loopback design and offline lexical fallback.
+- PP-029 added seven screenshots, a real captioned 216.75-second browser recording, exported synthetic brief, model card update, technical and product reports, interview narrative, CV draft and agent handoff.
+
+### Verification, failures and decisions
+
+On Windows, mingw32-make migrate test seed-demo smoke passed. Ruff, Biome, TypeScript, 23 pytest cases, one Vitest case, the production build and three Chromium cases passed. The regenerated data and master plan have no Git diff. Docker Compose build migrate and up -d --wait with compose.release.yaml succeeded. The independent release browser run with PULSE_COMPOSE_SMOKE=1 passed all three cases. It used a synthetic test workspace. Local make ops reported no stale queues. The development and release volumes are separate.
+
+The first RSS reading captured the Windows launcher alone. Corrected the probe to sum the process tree and reran both sizes. The corrected 1,000-row run took 9.69 seconds, and the 10,000-row run took 70.63 seconds. The largest warm route p95 at 10,000 rows was 293.93 ms. Four concurrent readers reached 709.73 ms p95. A separate database restore verified six table counts, RLS and vector dimensions. See evals/results/load_v1.json. These results use repeated texts and one local identity.
+
+The initial recording stalled on a hidden product label. Stopped the capture worker, scoped the locator to visible elements, rehearsed all 20 scenes and recorded again. FFmpeg encoded the MP4 and ffprobe verified duration. The first pip-audit invocation required an explicit requirements file. The final make audit uses an export of the locked packages. npm production and Python audits reported no known vulnerabilities. The initial broad scan included ignored build artifacts. The release check scans tracked files against reviewed fingerprints for example credentials and digests. No unreviewed matches remained. No public credentials, production database, real feedback, participant records or paid provider were used.

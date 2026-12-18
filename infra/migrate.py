@@ -11,6 +11,8 @@ from sqlalchemy.engine import make_url
 url = make_url(os.environ["MIGRATION_DATABASE_URL"])
 if url.host not in ("localhost", "127.0.0.1"):
     raise SystemExit("Local database required")
+if os.getenv("PULSE_RELEASE") == "1":
+    url = url.set(port=5432)
 engine = create_engine(url.set(drivername="postgresql+psycopg"))
 config = Config()
 config.set_main_option("script_location", "services/api/migrations")

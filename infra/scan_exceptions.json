@@ -1,0 +1,35 @@
+{
+  ".env.example": [
+    "0a83fb83c863aa2dc6ff2be9b354a2e72212d02a",
+    "4418bce2f4ac0fe253dab985687412001916b4ab",
+    "d4b555de07bff22ebd96e6a894d221076374d021"
+  ],
+  "data/manifests/annotations_v1.json": [
+    "5b6134ff4b28b77c58d6a1d0478a8ba30fb0008a",
+    "e0b0bdb2d7c6d2223abb1b05f0118303240739e5"
+  ],
+  "data/manifests/quick_commerce_v1.json": [
+    "5d13d632f10ea48204d33e83c179950cf04c59e9",
+    "a1554aca5f6307fd1e6011616284433a745b09b6"
+  ],
+  "evals/results/retrieval_v1.json": [
+    "7fc9048d474550848935937d3bd03ed660b1baeb"
+  ],
+  "evals/results/synthetic_dev.json": [
+    "30ffd28a6218f4d564fcccdba579bc53bddfb972",
+    "5b6134ff4b28b77c58d6a1d0478a8ba30fb0008a",
+    "6b36615bd5aa5db3d0eb1af6fefe2055f340da8f",
+    "e0b0bdb2d7c6d2223abb1b05f0118303240739e5"
+  ],
+  "evals/results/synthetic_test.json": [
+    "30ffd28a6218f4d564fcccdba579bc53bddfb972",
+    "5b6134ff4b28b77c58d6a1d0478a8ba30fb0008a",
+    "6b36615bd5aa5db3d0eb1af6fefe2055f340da8f",
+    "e0b0bdb2d7c6d2223abb1b05f0118303240739e5"
+  ],
+  "ml/src/productpulse_ml/encoder.py": [
+    "7fc9048d474550848935937d3bd03ed660b1baeb",
+    "a50247301030c8c5a75ec38c87f8eb0a84b63917",
+    "fa8038766d17d8bbe5ed4470b98cf3f55872e5a9"
+  ]
+}

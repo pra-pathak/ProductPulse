@@ -72,3 +72,21 @@ Only predefined questions produce numeric claims. Render typed metric values, va
 A board card uses the opportunity ID. Drafts stay off the board. A reviewed or decided brief starts unplaced and the owner explicitly chooses a bucket and review date. Append versioned placement events under the opportunity lock. Display the latest event per card, with full history. Planning hypotheses are prospective. A placement never changes the decision. There is no autonomous publishing, drag ordering or position field.
 
 Derive weekly candidates on demand from immutable snapshot membership. Compare the last full observed week with four preceding full weeks. Daily product, provider, channel, locale and scope combinations must be identical throughout. Observed activity is a proxy for collector coverage. Use the median and scaled median absolute deviation, with a pooled standard error fallback. Require a rise of at least five percentage points and a standardized increase above 2.5. Require at least 50 current reviews, 100 prior reviews and five current mentions. Append manual reviews against snapshot, topic, week and detector version. A confirmation means investigate. Both new tables enforce workspace RLS and cascade from existing purge targets.
+
+## ADR-019 / Local release boundary
+
+No public host, budget or production identity configuration was supplied. Use the plan's runnable local fallback. The release Compose project has its own database volume. The application and one-shot migration containers use the database network namespace so API and database traffic can stay on loopback. Publish only the web port on host 127.0.0.1. The image build allowlists application code, locked dependencies and the required synthetic files. Migration credentials stay out of the application container. The launcher supplies an ephemeral development token to web and API processes. This arrangement assumes a trusted machine and trusted local processes. Never expose the local owner to a network.
+
+```mermaid
+flowchart LR
+  Client[Local browser] -->|127.0.0.1 port 3000| Web[Next.js]
+  Web -->|Ephemeral development token| API[FastAPI]
+  API -->|Tenant scope and RLS| DB[(Postgres and pgvector)]
+  Migration[One-shot migration] --> DB
+  Worker[Import, analysis and purge worker] -->|Leased jobs| DB
+  Worker --> Baseline[Bundled offline baseline]
+  API -->|Scoped retrieval| Search[BM25 and deterministic metrics]
+  API -->|Redacted exports| Web
+```
+
+The release image uses lexical mode. The host development setup can optionally use verified cached MiniLM weights. No new schema migration, paid service or model download is required for this release. See the [release report](../release.md) for rollback, recovery scope and measurement limitations.

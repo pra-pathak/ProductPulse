@@ -35,3 +35,16 @@ evaluate-retrieval:
 	uv run --locked --env-file .env python evals/scripts/retrieval.py
 evaluate-signals:
 	uv run --locked python evals/scripts/signals.py
+
+.PHONY: release-probe audit ops demo-video
+release-probe:
+	uv run --locked --env-file .env --with psutil==7.2.2 python infra/release_probe.py
+audit:
+	npm --prefix apps/web audit --omit=dev --audit-level=high
+	uv run --locked python infra/audit.py
+ops:
+	uv run --locked --env-file .env python infra/ops.py
+demo-video:
+	npm --prefix apps/web run build
+	uv run --locked --env-file .env python infra/dev.py --record
+	ffmpeg -loglevel error -y -i .release-capture/tour.webm -vf fps=20 -c:v libx264 -pix_fmt yuv420p -crf 21 -preset veryfast -movflags +faststart docs/media/ProductPulse.mp4
