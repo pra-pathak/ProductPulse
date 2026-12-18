@@ -32,6 +32,8 @@ class Source(BaseModel):
     permission: Literal["internal fictional fixture"]
     territory_basis: Name = "scenario_metadata"
     channel: Literal["synthetic"]
+    display: bool = Field(default=False, strict=True)
+    export: bool = Field(default=False, strict=True)
     attested: bool = Field(strict=True)
 
 

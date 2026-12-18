@@ -9,7 +9,11 @@ export function keepSearch(root: string, text: string) {
 export function readSearch(root: string, id: string | null) {
 	return id ? searches.get(`${root}:${id}`) : undefined;
 }
-export async function call<T>(path: string, data?: object): Promise<T> {
+export async function call<T>(
+	path: string,
+	data?: object,
+	method = data ? "POST" : "GET",
+): Promise<T> {
 	const multipart = data instanceof FormData;
 	const [resource, params] = path.split("?");
 	const id = new URLSearchParams(params).get("search");
@@ -22,7 +26,7 @@ export async function call<T>(path: string, data?: object): Promise<T> {
 		? { "x-pulse-search": encodeURIComponent(term) }
 		: {};
 	const response = await fetch(`/api/v1${path}`, {
-		method: data ? "POST" : "GET",
+		method,
 		headers: multipart
 			? { "x-pulse": "local" }
 			: {
@@ -34,5 +38,5 @@ export async function call<T>(path: string, data?: object): Promise<T> {
 	});
 	if (!response.ok)
 		throw new Error((await response.json()).detail ?? "Request failed");
-	return response.json();
+	return response.status === 204 ? (undefined as T) : response.json();
 }

@@ -101,13 +101,18 @@ export function Summary({
 				</>
 			)}
 			{topicsOnly && focus && data.snapshot.labels[focus] && (
-				<TopicPanel
-					key={focus}
-					topic={focus}
-					root={root}
-					query={query}
-					href={href}
-				/>
+				<>
+					<Link href={href("opportunities", { origin: focus })}>
+						Start opportunity from {data.snapshot.labels[focus]}
+					</Link>
+					<TopicPanel
+						key={focus}
+						topic={focus}
+						root={root}
+						query={query}
+						href={href}
+					/>
+				</>
 			)}
 			<section>
 				<div className="rail">

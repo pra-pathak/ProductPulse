@@ -376,3 +376,41 @@
 .bench section .weekly-strip a:hover {
 	background: #f9eef3;
 }
+.decisions {
+	overflow-wrap: anywhere;
+}
+.decisions pre {
+	white-space: pre-wrap;
+	font-size: 13px;
+}
+.decisions .brief-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+	gap: 14px;
+	margin: 14px 0;
+}
+.decisions fieldset,
+.bench .decisions label,
+.decisions .gridbox > div {
+	min-width: 0;
+}
+.decisions select,
+.decisions textarea,
+.decisions input:not([type="checkbox"]) {
+	width: 100%;
+	max-width: 100%;
+}
+.decisions textarea {
+	display: block;
+	margin-top: 6px;
+	padding: 10px;
+	border: 1px solid #bac4d3;
+	border-radius: 7px;
+	font-size: 15px;
+	font-weight: 400;
+}
+.decisions .rail,
+.decisions details,
+.bench .decisions form > label {
+	margin-bottom: 14px;
+}

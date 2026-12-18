@@ -105,6 +105,11 @@ export function Explorer({ data, query, href, root, editable, edit }: Context) {
 						</div>
 						<h2>{row.product}</h2>
 						<blockquote>{row.body.text}</blockquote>
+						{s.role === "owner" && (
+							<Link href={href("opportunities", { revision: row.revision_id })}>
+								Use in opportunity
+							</Link>
+						)}
 						<p>
 							{row.body.published_at ?? "Undated"} ·{" "}
 							{row.body.language ?? "Unknown language"} ·{" "}

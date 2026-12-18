@@ -38,3 +38,7 @@ Before access, verify upstream authority, applicable privacy obligations, durati
 ## M2 authored source
 
 [Annotations v1](../data/manifests/annotations_v1.json) is a separate internal fictional source for training and evaluation. The project maintainer controls the examples and removal. No user data, external processing, collection date or geographic claim applies. Removal requires invalidating the baseline, reports and derived outputs together. MiniLM is a model dependency with separate upstream rights documented in the [model card](model_card.md).
+
+## M4 source permissions
+
+The bundled scenario manifest explicitly allows internal display and export. Register each fictional source with the corresponding rights and confirm the file at import. The decision API checks both the frozen source manifest and the current source. An absent permission is denied. No external processing is authorized. Existing imports keep their original permission snapshots. The [handoff](M4_HANDOFF.md) covers retention limits and how to exercise deletion.

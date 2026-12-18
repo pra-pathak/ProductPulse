@@ -1,8 +1,10 @@
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 
 test("read-only fixture and confirmed local import", async ({ page }) => {
 	test.setTimeout(90000);
+	page.setDefaultTimeout(10000);
 	await page.goto("/");
 	await page.getByRole("button", { name: "Explore read-only demo" }).click();
 	await expect(page.locator("article")).toHaveCount(8);
@@ -88,4 +90,64 @@ test("read-only fixture and confirmed local import", async ({ page }) => {
 	expect(
 		await page.evaluate(() => document.documentElement.scrollWidth),
 	).toBeLessThanOrEqual(360);
+	await page.setViewportSize({ width: 1200, height: 850 });
+	await page.getByRole("link", { name: "Feedback", exact: true }).click();
+	await page.getByRole("button", { name: "View evidence" }).first().click();
+	await page.getByRole("link", { name: "Use in opportunity" }).click();
+	for (const [name, value] of Object.entries({
+		Title: "Refund visibility",
+		Problem: "Unclear timing",
+		"Affected journey": "Returns",
+		"Proposed action": "Test timeline",
+		"Open questions": "How often?",
+		"Reach period": "Q1",
+		"Reach (users)": "200",
+		"Confidence (%)": "50",
+		"Effort (person-months)": "2",
+	})) {
+		await page.getByLabel(name, { exact: true }).fill(value);
+	}
+	await page
+		.getByRole("combobox", { name: "Impact", exact: true })
+		.selectOption("2");
+	await page.getByRole("button", { name: "Save brief" }).click();
+	await expect(page.getByText("RICE · 100", { exact: true })).toBeVisible();
+	await page.getByRole("button", { name: "Pin evidence", exact: true }).click();
+	await expect(page.getByRole("button", { name: "Unpin" })).toHaveCount(1);
+	await page.getByLabel("Snapshot evidence").selectOption({ index: 1 });
+	await page.getByRole("button", { name: "Pin evidence", exact: true }).click();
+	await expect(page.getByRole("button", { name: "Unpin" })).toHaveCount(2);
+	await page
+		.getByRole("combobox", { name: "Decision", exact: true })
+		.selectOption("accepted");
+	await page.getByRole("button", { name: "Save brief" }).click();
+	await expect(page.getByRole("button", { name: /accepted/ })).toBeVisible();
+	for (const name of ["Export Markdown", "Export CSV"]) {
+		const downloading = page.waitForEvent("download");
+		await page.getByRole("button", { name }).click();
+		const content = await readFile(await (await downloading).path(), "utf8");
+		for (const token of [
+			"Refund visibility",
+			"accepted",
+			"snippet",
+			"denominator",
+			"Synthetic",
+		])
+			expect(content).toContain(token);
+	}
+	await page.getByRole("link", { name: "Settings", exact: true }).click();
+	await page.getByLabel("Deletion scope").selectOption({ index: 1 });
+	await page
+		.getByLabel("Confirm target ID")
+		.fill(await page.locator("code").innerText());
+	await page
+		.getByRole("button", { name: "Permanently delete dataset" })
+		.click();
+	await expect(page.getByRole("status")).toContainText("Dataset removed", {
+		timeout: 15000,
+	});
+	await page.goto(original);
+	await expect(page.getByRole("main").getByRole("alert")).toContainText(
+		"Snapshot unavailable",
+	);
 });

@@ -60,10 +60,13 @@ def session(actor: Annotated[UUID, Depends(identity)]):
         yield db
 
 
-Session = Annotated[psycopg.Connection, Depends(session)]
+Session = Annotated[psycopg.Connection, Depends(session, scope="function")]
 
 
 def workspace(wid: UUID, request: Request, db: Session):
+    db.execute(
+        "select pg_advisory_xact_lock_shared(hashtextextended(%s,4))", (str(wid),)
+    )
     member = db.execute(
         "select role from memberships where workspace_id=%s and user_id=actor()", (wid,)
     ).fetchone()

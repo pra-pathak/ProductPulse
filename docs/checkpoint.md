@@ -70,3 +70,20 @@ Docker Desktop was offline at resume. Starting it and waiting for Compose restor
 On Windows, mingw32-make migrate test seed-demo smoke passed. Ruff, Biome, TypeScript and production build passed. Results were 17 pytest tests, one Vitest and three Chromium tests. The dedicated parity test passed again with independent weekly PostgreSQL grouping and exact comparison totals. The test verifies original counts after publishing a merge, stale-edit rejection, manual reassignment, renaming, cross-workspace denial and revocation. Browser tests exercise search, reset, comparison to reviews, keyboard dismissal, pagination, trends, topic detail, merge and history at narrow width. Git diff for data was empty after regeneration.
 
 ADR-013 and ADR-014 document the scoped implementation. Publication is synchronous. Query-time rates use the filtered population. Full snapshot counts are persisted. The selector lists up to 100 snapshots. No human data, hosted M3 CI result, load test, deployment or production readiness claim is implied.
+
+## M4 checkpoint / 18 December 2026
+
+### Changelog
+
+- PP-018 added snapshot-scoped opportunities, manual decisions, review and metric pins, optimistic edit checks and history.
+- PP-019 added nullable RICE estimates, period-aware ranking and redacted owner downloads in Markdown and CSV.
+- PP-020 added explicit source permissions for decisions, owner-confirmed dataset and workspace purge jobs, dependency cleanup, safe audit records and requester receipts.
+- PP-021 extended the disposable PostgreSQL and Chromium checks through export and deletion. The [M4 handoff](M4_HANDOFF.md) includes setup, a walkthrough, operational limits and an agent prompt.
+
+### Verification and deviations
+
+Applied m4 and m4_scope over the local M3 database and ran fresh database tests. Fixed a TypeScript empty response error, lint findings and two ambiguous browser selectors. The first browser run could not find Impact by label. Another run returned Job unavailable immediately after a successful import submission. Changed FastAPI session cleanup to function scope so the transaction commits before the response goes out. The next run reached both downloads and deletion but matched the Next route announcer alongside the application alert. Scoped the assertion to main.
+
+ADR-015 and ADR-016 cover JSONB decision fields, snapshot-only citations, owner-only export, the manual retention target and purge boundaries. M1 legacy datasets without pinned revisions can block partial deletion. Pre-M4 manifests without explicit display and export require a fresh authorized fictional import for the entire workflow. Deferred discovery interviews, production auth and deployment remain open. No M5 changes or remote push.
+
+**Local M4 synthetic gate passed.** The final mingw32-make migrate test seed-demo smoke run passed Ruff, formatting, 19 pytest cases, Biome, TypeScript, one Vitest case, the production build and three Chromium tests. Verified unchanged data and master plan with git diff --exit-code -- data docs/PRODUCTPULSE_MASTER_PLAN.md. Tests include stale versions, invalid numbers, viewer restrictions, cross-workspace denial, source revocation, overlapping imports, audit receipts, workspace removal, two downloaded file contents and a removed snapshot. Hosted CI remains unverified.

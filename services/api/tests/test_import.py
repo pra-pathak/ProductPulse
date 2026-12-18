@@ -31,6 +31,8 @@ def owner(monkeypatch, isolated):
             "provider": "fixture",
             "permission": "internal fictional fixture",
             "channel": "synthetic",
+            "display": True,
+            "export": True,
             "attested": False,
         }
         assert client.post(root + "/sources", json=src).status_code == 403
@@ -391,3 +393,150 @@ def test_snapshot_parity_and_edits(owner):
         client.get(root + "/overview", params={"snapshot_id": sid}).status_code == 404
     )
     assert get("/snapshots") == []
+
+
+def test_decision_purge(owner):
+    from worker.job_store import purge
+
+    client, root, ids = owner
+    wid = root.split("/")[-1]
+    raw = b"product,text,external_id\nDemo Grocery A,late delivery,1\nDemo Grocery B,refund delayed,2\n"
+
+    def analyze(data):
+        submit(owner, data)
+        lease = claim()
+        while batch(lease):
+            pass
+        assert run_next()
+        sid = client.get(root + "/snapshots").json()[0]["id"]
+        return client.get(root + "/overview?snapshot_id=" + sid).json()["snapshot"]
+
+    first = analyze(raw)
+    snap = analyze(raw.replace(b"late delivery", b"delivery missing"))
+    sid = snap["id"]
+    path = root + "/opportunities"
+    body = {
+        "title": "=SUM(1)",
+        "problem": "Delays",
+        "journey": "Checkout",
+        "proposal": "Ask",
+        "open_questions": "Why?",
+        "decision": "draft",
+        "snapshot_id": sid,
+        "reach": 100,
+        "impact": 2,
+        "confidence": 75,
+        "period": "month",
+    }
+    result = client.post(path, json=body)
+    assert result.status_code == 201, result.text
+    row = result.json()
+    assert row["state_json"]["score"] is None
+    path += "/" + row["id"]
+    other = client.post("/api/v1/workspaces", json={"name": "Second"}).json()["id"]
+    assert client.get(path.replace(wid, other) + "/export").status_code == 404
+    assert (
+        client.get(
+            root.replace(wid, other) + "/opportunities?snapshot_id=" + sid
+        ).status_code
+        == 404
+    )
+    for bad in (
+        {"reach": -1},
+        {"effort": 0},
+        {"impact": 4},
+        {"confidence": 101},
+        {"reach": True},
+        {"score": 23},
+    ):
+        assert client.patch(path, json=bad | {"expected_version": 1}).status_code == 422
+    change = {"expected_version": 1, "effort": 3, "decision": "reviewed"}
+    assert client.patch(path, json=change).json()["state_json"]["score"] == 50
+    assert client.patch(path, json=change).status_code == 409
+    pin = path + "/evidence"
+    rev = client.get(root + "/feedback?snapshot_id=" + sid).json()["items"][0][
+        "revision_id"
+    ]
+    metric = {"metric_result_id": snap["metrics"][0]["id"]}
+    review = {"feedback_revision_id": rev}
+    assert client.post(pin, json=metric | review).status_code == 422
+    assert (
+        client.post(
+            pin, json={"metric_result_id": first["metrics"][0]["id"]}
+        ).status_code
+        == 404
+    )
+    link = client.post(pin, json=metric).json()
+    assert client.delete(pin + "/" + link["id"]).status_code == 204
+    assert client.post(pin, json=metric).status_code == 201
+    assert client.post(pin, json=review).status_code == 201
+    viewer = uuid4()
+    with psycopg.connect(os.environ["MIGRATION_DATABASE_URL"]) as db:
+        db.execute("insert into users values(%s,%s)", (viewer, str(viewer)))
+        db.execute("insert into memberships values(%s,%s,'viewer')", (wid, viewer))
+    app.dependency_overrides[identity] = lambda: viewer
+    saved = client.get(root + "/opportunities?snapshot_id=" + sid).json()[0]
+    assert len(saved["history"]) == 6 and len(saved["pins"]) == 2
+    assert client.patch(path, json=change).status_code == 403
+    assert client.get(path + "/export").status_code in (403, 404)
+    assert (
+        client.request("DELETE", root + "/workspace", json={"confirm": wid}).status_code
+        == 403
+    )
+    app.dependency_overrides.clear()
+    brief = client.get(path + "/export").text
+    assert (
+        sid in brief
+        and rev in brief
+        and metric["metric_result_id"] in brief
+        and "snippet" in brief
+    )
+    assert "'=SUM(1)" in client.get(path + "/export?format=csv").text
+    with psycopg.connect(os.environ["MIGRATION_DATABASE_URL"]) as db:
+        db.execute(
+            "update sources set permission_manifest=permission_manifest-'export' where id=%s",
+            (ids[0],),
+        )
+    assert client.get(path + "/export").status_code == 403
+
+    def remove(url, target):
+        assert client.request("DELETE", url, json={"confirm": other}).status_code == 422
+        job = client.request("DELETE", url, json={"confirm": target})
+        assert job.status_code == 202, job.text
+        receipt = "/api/v1/purges/" + job.json()["id"]
+        assert purge()
+        assert client.get(receipt).json()["state"] == "removed"
+        app.dependency_overrides[identity] = uuid4
+        assert client.get(receipt).status_code == 404
+        app.dependency_overrides.clear()
+
+    remove(root + "/datasets/" + snap["dataset_id"], snap["dataset_id"])
+    assert client.get(path + "/export").status_code == 404
+    assert client.get(root + "/overview?snapshot_id=" + sid).status_code == 404
+    assert (
+        client.get(root + "/overview?snapshot_id=" + first["id"]).json()["count"] == 2
+    )
+    remove(root + "/workspace", wid)
+    assert client.get(root + "/settings").status_code == 404
+    with psycopg.connect(os.environ["MIGRATION_DATABASE_URL"]) as db:
+        for table in (
+            "opportunity_versions",
+            "feedback_revisions",
+            "embeddings",
+            "metric_results",
+            "previews",
+            "snapshots",
+            "datasets",
+            "feedback",
+            "sources",
+        ):
+            assert not db.execute(
+                f"select 1 from {table} where workspace_id=%s", (wid,)
+            ).fetchone()
+        assert (
+            db.execute(
+                "select count(*) from audit_events where workspace_id=%s and action='removed'",
+                (wid,),
+            ).fetchone()[0]
+            == 2
+        )

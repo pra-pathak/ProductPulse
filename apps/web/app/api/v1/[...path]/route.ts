@@ -8,7 +8,7 @@ async function forward(request: NextRequest) {
 		!host ||
 		!/^127\.0\.0\.1:(3000|3100)$/.test(host) ||
 		request.headers.get("x-pulse") !== "local" ||
-		(request.method === "POST" &&
+		(request.method !== "GET" &&
 			request.headers.get("origin") !== `http://${host}`)
 	) {
 		return Response.json(
@@ -21,7 +21,7 @@ async function forward(request: NextRequest) {
 		return new Response(null, { status: 404 });
 	const length = Number(request.headers.get("content-length") ?? -1);
 	if (
-		request.method === "POST" &&
+		request.method !== "GET" &&
 		(length < 0 || !Number.isSafeInteger(length) || length > 20100000)
 	)
 		return Response.json({ detail: "Upload exceeds 20 MB." }, { status: 413 });
@@ -38,7 +38,7 @@ async function forward(request: NextRequest) {
 				"Content-Type":
 					request.headers.get("content-type") ?? "application/json",
 			},
-			body: request.method === "POST" ? await request.arrayBuffer() : undefined,
+			body: request.method !== "GET" ? await request.arrayBuffer() : undefined,
 			cache: "no-store",
 			redirect: "error",
 		});
@@ -58,4 +58,4 @@ async function forward(request: NextRequest) {
 	}
 }
 
-export { forward as GET, forward as POST };
+export { forward as GET, forward as POST, forward as PATCH, forward as DELETE };

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { call, keepSearch, readSearch } from "../../lib/api/client";
+import Opportunities from "./opportunities";
 import { Explorer, Taxonomy } from "./reviews";
 import type { History, Href, PageData, Snapshot } from "./types";
 import { Comparison, Summary, Trends } from "./views";
@@ -13,8 +14,13 @@ const pages = {
 	topics: "Topics",
 	compare: "Compare",
 	trends: "Trends",
+	opportunities: "Opportunities",
+	settings: "Settings",
 };
-const endpoints: Record<string, string> = { compare: "comparisons" };
+const endpoints: Record<string, string> = {
+	compare: "comparisons",
+	opportunities: "overview",
+};
 const keys = [
 	"product_ids",
 	"date_from",
@@ -227,6 +233,8 @@ export default function Workbench({
 				if (live) router.replace(`${base}/${view}?${params}`);
 				return;
 			}
+			params.delete("revision");
+			params.delete("origin");
 			const response = await call<PageData>(
 				`${root}/${endpoints[view] ?? view}?${params}`,
 			);
@@ -247,6 +255,12 @@ export default function Workbench({
 		const p = new URLSearchParams(search);
 		p.delete("cursor");
 		p.delete("focus");
+		p.delete("origin");
+		p.delete("revision");
+		if (page === "opportunities" || page === "settings") {
+			for (const key of Array.from(p.keys()))
+				if (key !== "snapshot_id") p.delete(key);
+		}
 		if (page !== "feedback") p.delete("sort");
 		if (
 			!["feedback", "trends"].includes(page) ||
@@ -331,26 +345,30 @@ export default function Workbench({
 							{snap.action.type === "selection"
 								? "Frozen selection"
 								: "Historical version"}{" "}
-							· Read only.{" "}
+							· Analysis read only.{" "}
 							<Link href={`${base}/${view}?snapshot_id=${snap.latest_id}`}>
 								Open current version
 							</Link>
 						</p>
 					)}
-					<FilterBar
-						root={root}
-						key={url}
-						s={snap}
-						view={view}
-						query={query}
-						apply={(p) => {
-							const text = p.get("q");
-							if (text) p.set("search", keepSearch(root, text));
-							p.delete("q");
-							p.set("snapshot_id", snap.id);
-							router.push(`${base}/${view}?${p}`);
-						}}
-					/>
+					{view === "opportunities" ? (
+						<Opportunities key={url} root={root} s={snap} query={query} />
+					) : (
+						<FilterBar
+							root={root}
+							key={url}
+							s={snap}
+							view={view}
+							query={query}
+							apply={(p) => {
+								const text = p.get("q");
+								if (text) p.set("search", keepSearch(root, text));
+								p.delete("q");
+								p.set("snapshot_id", snap.id);
+								router.push(`${base}/${view}?${p}`);
+							}}
+						/>
+					)}
 					{view === "overview" && <Summary {...context} />}
 					{view === "topics" && (
 						<>

@@ -54,7 +54,8 @@ def permitted(db, wid, sid):
     ).fetchone()
     if not snap:
         raise HTTPException(
-            404, "Snapshot unavailable. Check membership and source permissions."
+            404,
+            "Snapshot unavailable. It may have been removed. Check membership and source permissions.",
         )
     snap["methodology"] = "review-v1"
     snap["synthetic"] = True

@@ -145,11 +145,18 @@ def fail(lease, permanent=False):
             )
 
 
+def purge():
+    with connect() as db:
+        return db.execute("select purge_next() as done").fetchone()["done"]
+
+
 def consume():
     from worker.analysis import run_next
 
     while True:
         try:
+            if purge():
+                continue
             analyzed = run_next()
             lease = claim()
             if not lease:

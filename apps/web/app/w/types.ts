@@ -20,6 +20,13 @@ export type Week = Rate & {
 };
 export type Product = { id: string; name: string };
 export type Snapshot = {
+	metrics: {
+		id: string;
+		topic: string | null;
+		metric_key: string;
+		numerator: number;
+		denominator: number;
+	}[];
 	id: string;
 	version: number;
 	run_id: string;

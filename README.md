@@ -1,8 +1,8 @@
 # ProductPulse
 
-**M3 / Synthetic feedback analytics.** Create workspaces, register fictional products and sources, preview redacted rows, confirm an import and track the worker. The read-only demo samples the bundled fictional CSV. New imports receive versioned intent, sentiment, embedding, topic and discovery outputs. Explore versioned snapshots, review redacted feedback, compare aligned samples and investigate weekly trends. Decision tools, production sign-in and hosting remain outside this build.
+**M4 / Synthetic evidence and decisions.** Create workspaces, register fictional products and sources, preview redacted rows, confirm an import and track the worker. The read-only demo samples the bundled fictional CSV. New imports receive versioned intent, sentiment, embedding, topic and discovery outputs. Explore versioned snapshots, review redacted feedback, compare aligned samples and investigate weekly trends. Create decision briefs from a snapshot, pin reviews and metrics, score human estimates, export permitted briefs and delete data from Settings. Production sign-in and hosting remain outside this build.
 
-**New owner or coding agent? Start with [M3 handoff](docs/M3_HANDOFF.md)** for remaining work, a copyable prompt and verification steps.
+**New owner or coding agent? Start with [M4 handoff](docs/M4_HANDOFF.md)** for remaining work, a copyable prompt and verification steps.
 
 [Master plan](docs/PRODUCTPULSE_MASTER_PLAN.md) · [Checkpoint](docs/checkpoint.md) · [Product scope](docs/prd.md) · [Architecture](docs/adr/README.md) · [Permissions](docs/data_register.md) · [Label guide](docs/methodology.md) · [Demo](docs/demo_script.md)
 

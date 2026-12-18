@@ -139,6 +139,8 @@ export default function Home() {
 			provider,
 			channel: "synthetic",
 			permission: "internal fictional fixture",
+			display: true,
+			export: true,
 			attested: true,
 		});
 	}
@@ -266,6 +268,7 @@ export default function Home() {
 						{wid && (
 							<>
 								<section>
+									<Link href={`/w/${wid}/settings`}>Workspace settings</Link>{" "}
 									<Link className="workspace-link" href={`/w/${wid}/overview`}>
 										Explore analysis snapshots →
 									</Link>
@@ -313,7 +316,8 @@ export default function Home() {
 										</details>
 										<label className="check">
 											<input type="checkbox" required />I have permission to
-											analyze this fictional source.
+											analyze, display and export this fictional source
+											internally.
 										</label>
 										<button type="submit">Register products and sources</button>{" "}
 										<a href="/api/fixture" download>
